@@ -1,0 +1,18 @@
+# What the ingestion job collects. Changing this file on main re-runs the ingest workflow.
+
+[rbi.notifications]
+# Walk back from the newest notification id in the RSS feed.
+count = 420
+
+[rbi.master_directions]
+# The 2025 consolidated Master Directions for commercial banks, plus the cross-cutting ones.
+include = ["(Commercial Banks"]
+max = 70
+
+[sebi.circulars]
+since = "2025-12-01"
+max = 320
+
+[sebi.master_circulars]
+since = "2025-06-01"
+max = 12
