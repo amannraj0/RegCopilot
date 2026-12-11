@@ -16,6 +16,10 @@ on:
       - "pipeline/src/regcopilot/embed.py"
       - "pipeline/src/regcopilot/ingest.py"
       - "pipeline/src/regcopilot/cli.py"
+      - "pipeline/src/regcopilot/retrieve.py"
+      - "pipeline/src/regcopilot/answer.py"
+      - "pipeline/src/regcopilot/evaluate.py"
+      - "pipeline/eval/golden.yaml"
       - ".github/workflows/ingest.yml"
 
 permissions:
@@ -55,7 +59,7 @@ jobs:
         run: regcopilot build
       - name: Score retrieval on the golden set
         if: hashFiles('pipeline/eval/golden.yaml') != ''
-        run: regcopilot eval --min-recall 0.5
+        run: regcopilot eval --min-recall 0.85
       - name: Commit the refreshed corpus and index
         run: |
           git config user.name "regcopilot-bot"
