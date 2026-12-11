@@ -1,0 +1,1 @@
+{"name": "tiny-test", "dim": 32, "vocab_size": 84, "normalize": true, "lowercase": true, "strip_accents": true, "unk_token": "[UNK]", "continuing_prefix": "##", "max_input_chars_per_word": 100}

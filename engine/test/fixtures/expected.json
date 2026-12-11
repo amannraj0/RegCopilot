@@ -1,0 +1,987 @@
+{
+ "texts": [
+  {
+   "text": "Know Your Customer (KYC) Directions, 2025 — amendments for FPIs.",
+   "keyword_tokens": [
+    "know",
+    "customer",
+    "kyc",
+    "direction",
+    "2025",
+    "amendment",
+    "fpis"
+   ],
+   "sentences": [
+    "Know Your Customer (KYC) Directions, 2025 — amendments for FPIs."
+   ],
+   "basic_tokens": [
+    "know",
+    "your",
+    "customer",
+    "(",
+    "kyc",
+    ")",
+    "directions",
+    ",",
+    "2025",
+    "—",
+    "amendments",
+    "for",
+    "fpis",
+    "."
+   ],
+   "embedding": [
+    0.101938336,
+    -0.143366883,
+    -0.052718768,
+    0.059216937,
+    -0.080965788,
+    -0.133157887,
+    0.370538929,
+    -0.28374973,
+    0.071282557,
+    -0.202167734,
+    0.139208173,
+    0.119018532,
+    -0.186205899,
+    0.187644061,
+    0.047771618,
+    -0.331730593,
+    0.067143523,
+    0.02702204,
+    0.274638567,
+    0.044970413,
+    0.010671573,
+    0.084184022,
+    0.150047259,
+    -0.347408659,
+    0.056435475,
+    0.030010945,
+    -0.210308452,
+    -0.09407649,
+    0.183279934,
+    -0.108528212,
+    -0.013333037,
+    -0.350932051
+   ]
+  },
+  {
+   "text": "Banks shall obtain a certified copy; i.e. one attested by a Notary Public abroad. Rs. 1 crore applies.",
+   "keyword_tokens": [
+    "bank",
+    "obtain",
+    "certified",
+    "copy",
+    "e",
+    "one",
+    "attested",
+    "notary",
+    "public",
+    "abroad",
+    "rs",
+    "1",
+    "crore",
+    "apply"
+   ],
+   "sentences": [
+    "Banks shall obtain a certified copy; i.e. one attested by a Notary Public abroad.",
+    "Rs. 1 crore applies."
+   ],
+   "basic_tokens": [
+    "banks",
+    "shall",
+    "obtain",
+    "a",
+    "certified",
+    "copy",
+    ";",
+    "i",
+    ".",
+    "e",
+    ".",
+    "one",
+    "attested",
+    "by",
+    "a",
+    "notary",
+    "public",
+    "abroad",
+    ".",
+    "rs",
+    ".",
+    "1",
+    "crore",
+    "applies",
+    "."
+   ],
+   "embedding": [
+    -0.059028194,
+    0.147257128,
+    0.131038643,
+    0.098935218,
+    -0.021778805,
+    -0.058864033,
+    0.419288544,
+    0.024892633,
+    -0.019798912,
+    0.160187612,
+    0.141182426,
+    0.120762905,
+    -0.080723956,
+    -0.105135093,
+    -0.214830246,
+    -0.128741776,
+    0.077392012,
+    -0.341822112,
+    0.163925346,
+    0.419318228,
+    0.117990515,
+    0.077517215,
+    -0.115759009,
+    -0.019731012,
+    -0.114540059,
+    -0.108432551,
+    -0.222469275,
+    -0.162217777,
+    -0.066657906,
+    -0.29010798,
+    -0.029618893,
+    -0.277896923
+   ]
+  },
+  {
+   "text": "Café résumé naïve façade — Reserve Bank of India's 2026-27 circular No. 258.",
+   "keyword_tokens": [
+    "cafe",
+    "resume",
+    "naive",
+    "facade",
+    "reserve",
+    "bank",
+    "india",
+    "s",
+    "2026",
+    "27",
+    "circular",
+    "258"
+   ],
+   "sentences": [
+    "Café résumé naïve façade — Reserve Bank of India's 2026-27 circular No. 258."
+   ],
+   "basic_tokens": [
+    "cafe",
+    "resume",
+    "naive",
+    "facade",
+    "—",
+    "reserve",
+    "bank",
+    "of",
+    "india",
+    "'",
+    "s",
+    "2026",
+    "-",
+    "27",
+    "circular",
+    "no",
+    ".",
+    "258",
+    "."
+   ],
+   "embedding": [
+    0.289858841,
+    0.092400838,
+    0.162395506,
+    -0.003008256,
+    -0.306249598,
+    0.065589637,
+    0.057367633,
+    -0.005859321,
+    -0.075844629,
+    0.384716873,
+    0.150392542,
+    -0.097625338,
+    -0.279319237,
+    0.126376349,
+    -0.184239568,
+    -0.04026482,
+    0.151209127,
+    0.033260453,
+    0.206711385,
+    0.313017351,
+    0.053441411,
+    0.046482003,
+    -0.241254954,
+    -0.144747247,
+    -0.253237945,
+    -0.0685924,
+    -0.223866047,
+    -0.012544674,
+    0.017919413,
+    -0.192813471,
+    -0.040765736,
+    -0.238877932
+   ]
+  },
+  {
+   "text": "Securitisation notes: minimum ticket size is ₹1 crore (para 4.2). Clearing corporations review monthly.",
+   "keyword_tokens": [
+    "securitisation",
+    "note",
+    "minimum",
+    "ticket",
+    "size",
+    "1",
+    "crore",
+    "para",
+    "4",
+    "2",
+    "clearing",
+    "corporation",
+    "review",
+    "monthly"
+   ],
+   "sentences": [
+    "Securitisation notes: minimum ticket size is ₹1 crore (para 4.2).",
+    "Clearing corporations review monthly."
+   ],
+   "basic_tokens": [
+    "securitisation",
+    "notes",
+    ":",
+    "minimum",
+    "ticket",
+    "size",
+    "is",
+    "₹1",
+    "crore",
+    "(",
+    "para",
+    "4",
+    ".",
+    "2",
+    ")",
+    ".",
+    "clearing",
+    "corporations",
+    "review",
+    "monthly",
+    "."
+   ],
+   "embedding": [
+    0.061844284,
+    0.150051913,
+    -0.001741743,
+    -0.21805725,
+    -0.171144422,
+    0.181948149,
+    0.352467404,
+    -0.166093011,
+    0.056200167,
+    0.068317551,
+    0.234818997,
+    -0.114978328,
+    -0.157042356,
+    0.144546002,
+    -0.143577199,
+    -0.08032518,
+    -0.108034139,
+    -0.27407781,
+    -0.061078833,
+    0.365376917,
+    0.039063929,
+    0.024044341,
+    -0.148717173,
+    -0.236553272,
+    0.00888205,
+    0.046565008,
+    -0.267868,
+    -0.018984613,
+    0.009352674,
+    -0.328612112,
+    -0.087790791,
+    -0.262189049
+   ]
+  },
+  {
+   "text": "1. Short title. (a) These directions apply. (ii) Commencement: immediately; and 3) others?",
+   "keyword_tokens": [
+    "1",
+    "short",
+    "title",
+    "direction",
+    "apply",
+    "ii",
+    "commencement",
+    "immediately",
+    "3",
+    "other"
+   ],
+   "sentences": [
+    "1. Short title.",
+    "(a) These directions apply.",
+    "(ii) Commencement: immediately; and 3) others?"
+   ],
+   "basic_tokens": [
+    "1",
+    ".",
+    "short",
+    "title",
+    ".",
+    "(",
+    "a",
+    ")",
+    "these",
+    "directions",
+    "apply",
+    ".",
+    "(",
+    "ii",
+    ")",
+    "commencement",
+    ":",
+    "immediately",
+    ";",
+    "and",
+    "3",
+    ")",
+    "others",
+    "?"
+   ],
+   "embedding": [
+    0.014367837,
+    0.118004208,
+    0.039738492,
+    0.179634562,
+    -0.074767659,
+    0.055070719,
+    0.488258328,
+    0.010949698,
+    0.069897902,
+    0.18201122,
+    0.062514908,
+    0.269650598,
+    -0.276784379,
+    -0.032651935,
+    0.009010864,
+    -0.129370609,
+    0.132931159,
+    -0.152649073,
+    0.251797123,
+    0.476071723,
+    0.227238511,
+    0.000425807,
+    -0.134260848,
+    -0.123275256,
+    -0.014595564,
+    -0.086547632,
+    -0.155517906,
+    -0.047876535,
+    -0.000625913,
+    -0.148375127,
+    -0.091431146,
+    -0.123770736
+   ]
+  },
+  {
+   "text": "processes businesses analysis bus status series policies",
+   "keyword_tokens": [
+    "processe",
+    "businesse",
+    "analysis",
+    "bus",
+    "status",
+    "sery",
+    "policy"
+   ],
+   "sentences": [
+    "processes businesses analysis bus status series policies"
+   ],
+   "basic_tokens": [
+    "processes",
+    "businesses",
+    "analysis",
+    "bus",
+    "status",
+    "series",
+    "policies"
+   ],
+   "embedding": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "query": "Can a bank accept a copy certified by a notary public abroad for FPIs?",
+   "numbers": [],
+   "hybrid": [
+    [
+     2,
+     0.032786885246
+    ],
+    [
+     4,
+     0.03128054741
+    ],
+    [
+     5,
+     0.030769230769
+    ],
+    [
+     1,
+     0.031746031746
+    ],
+    [
+     0,
+     0.031754032258
+    ]
+   ],
+   "bm25": [
+    [
+     2,
+     0.016393442623
+    ],
+    [
+     5,
+     0.015384615385
+    ],
+    [
+     4,
+     0.015151515152
+    ],
+    [
+     0,
+     0.016129032258
+    ],
+    [
+     1,
+     0.015873015873
+    ]
+   ],
+   "dense": [
+    [
+     2,
+     0.016393442623
+    ],
+    [
+     4,
+     0.016129032258
+    ],
+    [
+     5,
+     0.015384615385
+    ],
+    [
+     1,
+     0.015873015873
+    ],
+    [
+     3,
+     0.014925373134
+    ]
+   ],
+   "hybrid_nommr": [
+    2,
+    0,
+    1,
+    4,
+    6
+   ],
+   "sebi_only": [
+    3
+   ],
+   "answerable": false,
+   "prompt": "Question: Can a bank accept a copy certified by a notary public abroad for FPIs?\n\nSources:\n[1] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18) — 3. Short Title and Commencement › para 2\n(1) These Directions shall be called the Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026.\n(2) These Directions shall come into force with immediate effect.\n4. These Amendment Directions shall modify the Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 as under:\n(1) Paragraph 5(1)(v) shall be substituted by the following, namely:\n“‘Certified Copy’ – Obtaining the certified copy by the bank shall mean comparing the copy of the proof of possession of Aadhaar number where offline verification cannot be carried out or the officially valid document produced by the customer with the original, and an authorised officer of the bank shall record the comparison on the copy as per the provisions contained in the Act. Provided that in case of Non-Resident Indians (NRIs) and Persons of Indian Origin (PIOs), as defined in Foreign Exchange Management (Deposit) Regulations, 2016 {FEMA 5(R)}, and Foreign Portfolio Investors (FPIs) , the bank may alternatively obtain the original certified copy, certified by any one of the following:\n(a) authorised officials of overseas branches of Scheduled Commercial Banks registered in India,\n(b) branches of overseas banks with whom Indian banks have relationships,\n(c) Notary Public abroad,\n(d) Court Magistrate,\n(e) Judge,\n(f) Indian Embassy / Consulate General in the country where the non-resident customer resides.”\n\n[2] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Introduction\nIn order to prevent banks and other financial institutions from being used as a channel for Money Laundering (ML) / Terrorist Financing (TF) and to ensure the integrity and stability of the financial system, efforts are continuously being made both internationally and nationally, by way of prescribing various rules and regulations.\n\n[3] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Chapter I – Preliminary › A. Short Title and Commencement. › para 1\n1. These Directions shall be called the Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025.\n2. These directions shall come into effect on the day they are placed on the official website of the RBI.\n\n[4] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18) — para 2\n2. Accordingly, in exercise of the powers conferred by sections 35A of the Banking Regulation Act, 1949, the Banking Regulation Act (AACS), 1949, read with section 56 of the Act ibid., section 10(2) read with section 18 of Payment and Settlement Systems Act 2007 (Act 51 of 2007), section 11(1) of the Foreign Exchange Management Act, 1999, Rule 9(14) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005, and all other enabling laws in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n\n[5] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18)\nReserve Bank had issued Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 dated November 28, 2025 (hereinafter referred to as the Directions) in compliance with the provisions of the Prevention of Money Laundering Act, 2002, and the Prevention of Money Laundering (Maintenance of Records) Rules, 2005. The Directions in paragraph 5(1)(v) allow the banks to alternatively obtain the original certified copy which are certified by any one of the authorities / authorised officials mentioned therein in case of Non-Resident Indians (NRIs) and Persons of Indian Origin (PIOs), as defined in Foreign Exchange Management (Deposit) Regulations, 2016 {FEMA 5(R)}. The extant instructions have since been reviewed and it has been decided to extend the above facility in case of Foreign Portfolio Investors (FPIs).\n\n[6] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Chapter I – Preliminary › B. Applicability › para 3\n3. These directions shall be applicable to Commercial Banks (hereinafter collectively referred to as 'banks' and individually as a 'bank').\nFor the purpose of these Directions, ‘Commercial Banks’ mean banking companies (other than Small Finance Banks, Payment Banks, and Local Area Banks), corresponding new banks, and the State Bank of India, as defined respectively under clauses (c), (da), and (nc) of Section 5 of the Banking Regulation Act, 1949.\n4. These directions shall also apply to those branches and majority-owned subsidiaries of the bank which are located abroad, to the extent they are not contradictory to the local laws in the host country, provided that:\n(1) where applicable laws and regulations prohibit implementation of these guidelines, the bank shall bring the same to the notice of the RBI.\n(2) in case there is a variance in KYC / AML standards prescribed by the RBI and the host country regulators, branches / subsidiaries of the bank shall adopt the more stringent regulation of the two.\n",
+   "extractive": "Here is what the most relevant circulars say:\n- (1) These Directions shall be called the Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026. [1]\n- “‘Certified Copy’ – Obtaining the certified copy by the bank shall mean comparing the copy of the proof of possession of Aadhaar number where offline verification cannot be carried out or the officially valid document produced by the customer with the original, and an authorised officer of the bank shall record the comparison on the copy as per the provisions contained in the Act. [1]\n- (a) authorised officials of overseas branches of Scheduled Commercial Banks registered in India, [1]\n- (b) branches of overseas banks with whom Indian banks have relationships, [1]\n- 3. These directions shall be applicable to Commercial Banks (hereinafter collectively referred to as 'banks' and individually as a 'bank'). [6]",
+   "verify": [
+    {
+     "sentence": "Here is what the most relevant circulars say:",
+     "cites": [],
+     "support": null,
+     "ok": false
+    },
+    {
+     "sentence": "(1) These Directions shall be called the Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "“‘Certified Copy’ – Obtaining the certified copy by the bank shall mean comparing the copy of the proof of possession of Aadhaar number where offline verification cannot be carried out or the officially valid document produced by the customer with the original, and an authorised officer of the bank shall record the comparison on the copy as per the provisions contained in the Act. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "(a) authorised officials of overseas branches of Scheduled Commercial Banks registered in India, [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "(b) branches of overseas banks with whom Indian banks have relationships, [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "3. These directions shall be applicable to Commercial Banks (hereinafter collectively referred to as 'banks' and individually as a 'bank'). [6]",
+     "cites": [
+      6
+     ],
+     "support": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "query": "settlement guarantee fund coverage commodity derivatives",
+   "numbers": [],
+   "hybrid": [
+    [
+     3,
+     0.032786885246
+    ],
+    [
+     4,
+     0.015873015873
+    ],
+    [
+     5,
+     0.016129032258
+    ],
+    [
+     1,
+     0.016129032258
+    ]
+   ],
+   "bm25": [
+    [
+     3,
+     0.016393442623
+    ],
+    [
+     1,
+     0.016129032258
+    ]
+   ],
+   "dense": [
+    [
+     3,
+     0.016393442623
+    ],
+    [
+     4,
+     0.015873015873
+    ],
+    [
+     5,
+     0.016129032258
+    ]
+   ],
+   "hybrid_nommr": [
+    3,
+    1,
+    5,
+    4
+   ],
+   "sebi_only": [
+    3
+   ],
+   "answerable": false,
+   "prompt": "Question: settlement guarantee fund coverage commodity derivatives\n\nSources:\n[1] Review of Coverage of Settlement Guarantee Fund for Commodity Derivatives Segment (SEBI HO/47/16/14(1)2026-MRD-POD1/I/7115/2026, 2026-03-16) — para 1\n1. The Settlement Guarantee Fund of a clearing corporation shall cover the commodity derivatives segment.\n2. Clearing corporations shall review the coverage of the fund every month and report to SEBI.\n\n[2] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Introduction\nIn order to prevent banks and other financial institutions from being used as a channel for Money Laundering (ML) / Terrorist Financing (TF) and to ensure the integrity and stability of the financial system, efforts are continuously being made both internationally and nationally, by way of prescribing various rules and regulations.\n\n[3] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Chapter I – Preliminary › A. Short Title and Commencement. › para 1\n1. These Directions shall be called the Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025.\n2. These directions shall come into effect on the day they are placed on the official website of the RBI.\n\n[4] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18) — para 2\n2. Accordingly, in exercise of the powers conferred by sections 35A of the Banking Regulation Act, 1949, the Banking Regulation Act (AACS), 1949, read with section 56 of the Act ibid., section 10(2) read with section 18 of Payment and Settlement Systems Act 2007 (Act 51 of 2007), section 11(1) of the Foreign Exchange Management Act, 1999, Rule 9(14) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005, and all other enabling laws in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n",
+   "extractive": "Here is what the most relevant circulars say:\n- 1. The Settlement Guarantee Fund of a clearing corporation shall cover the commodity derivatives segment. [1]\n- 2. Clearing corporations shall review the coverage of the fund every month and report to SEBI. [1]\n- 1. These Directions shall be called the Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025. [3]\n- 2. These directions shall come into effect on the day they are placed on the official website of the RBI. [3]\n- 2. Accordingly, in exercise of the powers conferred by sections 35A of the Banking Regulation Act, 1949, the Banking Regulation Act (AACS), 1949, read with section 56 of the Act ibid., section 10(2) read with section 18 of Payment and Settlement Systems Act 2007 (Act 51 of 2007), section 11(1) of the Foreign Exchange Management Act, 1999, Rule 9(14) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005, and all other enabling laws in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified. [4]",
+   "verify": [
+    {
+     "sentence": "Here is what the most relevant circulars say:",
+     "cites": [],
+     "support": null,
+     "ok": false
+    },
+    {
+     "sentence": "1. The Settlement Guarantee Fund of a clearing corporation shall cover the commodity derivatives segment. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "2. Clearing corporations shall review the coverage of the fund every month and report to SEBI. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "1. These Directions shall be called the Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025. [3]",
+     "cites": [
+      3
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "2. These directions shall come into effect on the day they are placed on the official website of the RBI. [3]",
+     "cites": [
+      3
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "2. Accordingly, in exercise of the powers conferred by sections 35A of the Banking Regulation Act, 1949, the Banking Regulation Act (AACS), 1949, read with section 56 of the Act ibid., section 10(2) read with section 18 of Payment and Settlement Systems Act 2007 (Act 51 of 2007), section 11(1) of the Foreign Exchange Management Act, 1999, Rule 9(14) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005, and all other enabling laws in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified. [4]",
+     "cites": [
+      4
+     ],
+     "support": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "query": "What does RBI/2026-27/258 change?",
+   "numbers": [
+    0
+   ],
+   "hybrid": [
+    [
+     2,
+     0.016393442623
+    ],
+    [
+     1,
+     0.016129032258
+    ],
+    [
+     0,
+     0.015873015873
+    ]
+   ],
+   "bm25": [
+    [
+     2,
+     0.016393442623
+    ],
+    [
+     1,
+     0.016129032258
+    ],
+    [
+     0,
+     0.015873015873
+    ]
+   ],
+   "dense": [
+    [
+     0,
+     0.016393442623
+    ],
+    [
+     1,
+     0.016129032258
+    ],
+    [
+     2,
+     0.015873015873
+    ]
+   ],
+   "hybrid_nommr": [
+    2,
+    1,
+    0
+   ],
+   "sebi_only": [],
+   "answerable": false,
+   "prompt": "Question: What does RBI/2026-27/258 change?\n\nSources:\n[1] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18) — 3. Short Title and Commencement › para 2\n(1) These Directions shall be called the Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026.\n(2) These Directions shall come into force with immediate effect.\n4. These Amendment Directions shall modify the Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 as under:\n(1) Paragraph 5(1)(v) shall be substituted by the following, namely:\n“‘Certified Copy’ – Obtaining the certified copy by the bank shall mean comparing the copy of the proof of possession of Aadhaar number where offline verification cannot be carried out or the officially valid document produced by the customer with the original, and an authorised officer of the bank shall record the comparison on the copy as per the provisions contained in the Act. Provided that in case of Non-Resident Indians (NRIs) and Persons of Indian Origin (PIOs), as defined in Foreign Exchange Management (Deposit) Regulations, 2016 {FEMA 5(R)}, and Foreign Portfolio Investors (FPIs) , the bank may alternatively obtain the original certified copy, certified by any one of the following:\n(a) authorised officials of overseas branches of Scheduled Commercial Banks registered in India,\n(b) branches of overseas banks with whom Indian banks have relationships,\n(c) Notary Public abroad,\n(d) Court Magistrate,\n(e) Judge,\n(f) Indian Embassy / Consulate General in the country where the non-resident customer resides.”\n\n[2] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18) — para 2\n2. Accordingly, in exercise of the powers conferred by sections 35A of the Banking Regulation Act, 1949, the Banking Regulation Act (AACS), 1949, read with section 56 of the Act ibid., section 10(2) read with section 18 of Payment and Settlement Systems Act 2007 (Act 51 of 2007), section 11(1) of the Foreign Exchange Management Act, 1999, Rule 9(14) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005, and all other enabling laws in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n\n[3] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18)\nReserve Bank had issued Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 dated November 28, 2025 (hereinafter referred to as the Directions) in compliance with the provisions of the Prevention of Money Laundering Act, 2002, and the Prevention of Money Laundering (Maintenance of Records) Rules, 2005. The Directions in paragraph 5(1)(v) allow the banks to alternatively obtain the original certified copy which are certified by any one of the authorities / authorised officials mentioned therein in case of Non-Resident Indians (NRIs) and Persons of Indian Origin (PIOs), as defined in Foreign Exchange Management (Deposit) Regulations, 2016 {FEMA 5(R)}. The extant instructions have since been reviewed and it has been decided to extend the above facility in case of Foreign Portfolio Investors (FPIs).\n",
+   "extractive": "Here is what the most relevant circulars say:\n- (1) These Directions shall be called the Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026. [1]\n- (2) These Directions shall come into force with immediate effect. [1]\n- “‘Certified Copy’ – Obtaining the certified copy by the bank shall mean comparing the copy of the proof of possession of Aadhaar number where offline verification cannot be carried out or the officially valid document produced by the customer with the original, and an authorised officer of the bank shall record the comparison on the copy as per the provisions contained in the Act. [1]\n- (a) authorised officials of overseas branches of Scheduled Commercial Banks registered in India, [1]\n- (b) branches of overseas banks with whom Indian banks have relationships, [1]",
+   "verify": [
+    {
+     "sentence": "Here is what the most relevant circulars say:",
+     "cites": [],
+     "support": null,
+     "ok": false
+    },
+    {
+     "sentence": "(1) These Directions shall be called the Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "(2) These Directions shall come into force with immediate effect. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "“‘Certified Copy’ – Obtaining the certified copy by the bank shall mean comparing the copy of the proof of possession of Aadhaar number where offline verification cannot be carried out or the officially valid document produced by the customer with the original, and an authorised officer of the bank shall record the comparison on the copy as per the provisions contained in the Act. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "(a) authorised officials of overseas branches of Scheduled Commercial Banks registered in India, [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "(b) branches of overseas banks with whom Indian banks have relationships, [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "query": "beneficial owner partnership firm",
+   "numbers": [],
+   "hybrid": [
+    [
+     7,
+     0.032786885246
+    ]
+   ],
+   "bm25": [
+    [
+     7,
+     0.016393442623
+    ]
+   ],
+   "dense": [
+    [
+     7,
+     0.016393442623
+    ]
+   ],
+   "hybrid_nommr": [
+    7
+   ],
+   "sebi_only": [],
+   "answerable": false,
+   "prompt": "Question: beneficial owner partnership firm\n\nSources:\n[1] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Chapter I – Preliminary › C. Definitions › para 5\n5. In these Directions, unless the context otherwise requires, the following meanings are assigned to the terms herein:\n(i) ‘Aadhaar number’ shall have the meaning assigned to it in clause (a) of section 2 of the Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (18 of 2016);\n(iv) Beneficial Owner (BO)\n(b) Where the customer is a partnership firm , the beneficial owner is the natural person(s), who, whether acting alone or together, or through one or more juridical person(s), has / have ownership of / entitlement to more than 10 percent of capital or profits of the partnership or who exercises control through other means.\n",
+   "extractive": "Here is what the most relevant circulars say:\n- (i) ‘Aadhaar number’ shall have the meaning assigned to it in clause (a) of section 2 of the Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (18 of 2016); [1]\n- (b) Where the customer is a partnership firm , the beneficial owner is the natural person(s), who, whether acting alone or together, or through one or more juridical person(s), has / have ownership of / entitlement to more than 10 percent of capital or profits of the partnership or who exercises control through other means. [1]",
+   "verify": [
+    {
+     "sentence": "Here is what the most relevant circulars say:",
+     "cites": [],
+     "support": null,
+     "ok": false
+    },
+    {
+     "sentence": "(i) ‘Aadhaar number’ shall have the meaning assigned to it in clause (a) of section 2 of the Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (18 of 2016); [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "(b) Where the customer is a partnership firm , the beneficial owner is the natural person(s), who, whether acting alone or together, or through one or more juridical person(s), has / have ownership of / entitlement to more than 10 percent of capital or profits of the partnership or who exercises control through other means. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "query": "money laundering aadhaar kyc",
+   "numbers": [],
+   "hybrid": [
+    [
+     4,
+     0.032522474881
+    ],
+    [
+     0,
+     0.032018442623
+    ],
+    [
+     7,
+     0.030330882353
+    ],
+    [
+     6,
+     0.030769230769
+    ],
+    [
+     1,
+     0.031024531025
+    ]
+   ],
+   "bm25": [
+    [
+     0,
+     0.016393442623
+    ],
+    [
+     4,
+     0.016129032258
+    ],
+    [
+     7,
+     0.015625
+    ],
+    [
+     1,
+     0.015873015873
+    ],
+    [
+     6,
+     0.015384615385
+    ]
+   ],
+   "dense": [
+    [
+     4,
+     0.016393442623
+    ],
+    [
+     3,
+     0.016129032258
+    ],
+    [
+     5,
+     0.015873015873
+    ],
+    [
+     0,
+     0.015625
+    ],
+    [
+     6,
+     0.015384615385
+    ]
+   ],
+   "hybrid_nommr": [
+    4,
+    0,
+    1,
+    6,
+    7
+   ],
+   "sebi_only": [
+    3
+   ],
+   "answerable": false,
+   "prompt": "Question: money laundering aadhaar kyc\n\nSources:\n[1] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Introduction\nIn order to prevent banks and other financial institutions from being used as a channel for Money Laundering (ML) / Terrorist Financing (TF) and to ensure the integrity and stability of the financial system, efforts are continuously being made both internationally and nationally, by way of prescribing various rules and regulations.\n\n[2] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18)\nReserve Bank had issued Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 dated November 28, 2025 (hereinafter referred to as the Directions) in compliance with the provisions of the Prevention of Money Laundering Act, 2002, and the Prevention of Money Laundering (Maintenance of Records) Rules, 2005. The Directions in paragraph 5(1)(v) allow the banks to alternatively obtain the original certified copy which are certified by any one of the authorities / authorised officials mentioned therein in case of Non-Resident Indians (NRIs) and Persons of Indian Origin (PIOs), as defined in Foreign Exchange Management (Deposit) Regulations, 2016 {FEMA 5(R)}. The extant instructions have since been reviewed and it has been decided to extend the above facility in case of Foreign Portfolio Investors (FPIs).\n\n[3] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Chapter I – Preliminary › C. Definitions › para 5\n5. In these Directions, unless the context otherwise requires, the following meanings are assigned to the terms herein:\n(i) ‘Aadhaar number’ shall have the meaning assigned to it in clause (a) of section 2 of the Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (18 of 2016);\n(iv) Beneficial Owner (BO)\n(b) Where the customer is a partnership firm , the beneficial owner is the natural person(s), who, whether acting alone or together, or through one or more juridical person(s), has / have ownership of / entitlement to more than 10 percent of capital or profits of the partnership or who exercises control through other means.\n\n[4] Reserve Bank of India (Commercial Banks – Know Your Customer) Directions, 2025 (RBI RBI/DOR/2025-26/169, 2025-11-28) — Chapter I – Preliminary › B. Applicability › para 3\n3. These directions shall be applicable to Commercial Banks (hereinafter collectively referred to as 'banks' and individually as a 'bank').\nFor the purpose of these Directions, ‘Commercial Banks’ mean banking companies (other than Small Finance Banks, Payment Banks, and Local Area Banks), corresponding new banks, and the State Bank of India, as defined respectively under clauses (c), (da), and (nc) of Section 5 of the Banking Regulation Act, 1949.\n4. These directions shall also apply to those branches and majority-owned subsidiaries of the bank which are located abroad, to the extent they are not contradictory to the local laws in the host country, provided that:\n(1) where applicable laws and regulations prohibit implementation of these guidelines, the bank shall bring the same to the notice of the RBI.\n(2) in case there is a variance in KYC / AML standards prescribed by the RBI and the host country regulators, branches / subsidiaries of the bank shall adopt the more stringent regulation of the two.\n\n[5] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18) — para 2\n2. Accordingly, in exercise of the powers conferred by sections 35A of the Banking Regulation Act, 1949, the Banking Regulation Act (AACS), 1949, read with section 56 of the Act ibid., section 10(2) read with section 18 of Payment and Settlement Systems Act 2007 (Act 51 of 2007), section 11(1) of the Foreign Exchange Management Act, 1999, Rule 9(14) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005, and all other enabling laws in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.\n\n[6] Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026 (RBI RBI/2026-27/258, 2026-09-18) — 3. Short Title and Commencement › para 2\n(1) These Directions shall be called the Reserve Bank of India (Small Finance Banks – Know Your Customer) Amendment Directions, 2026.\n(2) These Directions shall come into force with immediate effect.\n4. These Amendment Directions shall modify the Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 as under:\n(1) Paragraph 5(1)(v) shall be substituted by the following, namely:\n“‘Certified Copy’ – Obtaining the certified copy by the bank shall mean comparing the copy of the proof of possession of Aadhaar number where offline verification cannot be carried out or the officially valid document produced by the customer with the original, and an authorised officer of the bank shall record the comparison on the copy as per the provisions contained in the Act. Provided that in case of Non-Resident Indians (NRIs) and Persons of Indian Origin (PIOs), as defined in Foreign Exchange Management (Deposit) Regulations, 2016 {FEMA 5(R)}, and Foreign Portfolio Investors (FPIs) , the bank may alternatively obtain the original certified copy, certified by any one of the following:\n(a) authorised officials of overseas branches of Scheduled Commercial Banks registered in India,\n(b) branches of overseas banks with whom Indian banks have relationships,\n(c) Notary Public abroad,\n(d) Court Magistrate,\n(e) Judge,\n(f) Indian Embassy / Consulate General in the country where the non-resident customer resides.”\n",
+   "extractive": "Here is what the most relevant circulars say:\n- In order to prevent banks and other financial institutions from being used as a channel for Money Laundering (ML) / Terrorist Financing (TF) and to ensure the integrity and stability of the financial system, efforts are continuously being made both internationally and nationally, by way of prescribing various rules and regulations. [1]\n- Reserve Bank had issued Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 dated November 28, 2025 (hereinafter referred to as the Directions) in compliance with the provisions of the Prevention of Money Laundering Act, 2002, and the Prevention of Money Laundering (Maintenance of Records) Rules, 2005. [2]\n- (i) ‘Aadhaar number’ shall have the meaning assigned to it in clause (a) of section 2 of the Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (18 of 2016); [3]\n- 3. These directions shall be applicable to Commercial Banks (hereinafter collectively referred to as 'banks' and individually as a 'bank'). [4]\n- 2. Accordingly, in exercise of the powers conferred by sections 35A of the Banking Regulation Act, 1949, the Banking Regulation Act (AACS), 1949, read with section 56 of the Act ibid., section 10(2) read with section 18 of Payment and Settlement Systems Act 2007 (Act 51 of 2007), section 11(1) of the Foreign Exchange Management Act, 1999, Rule 9(14) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005, and all other enabling laws in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified. [5]",
+   "verify": [
+    {
+     "sentence": "Here is what the most relevant circulars say:",
+     "cites": [],
+     "support": null,
+     "ok": false
+    },
+    {
+     "sentence": "In order to prevent banks and other financial institutions from being used as a channel for Money Laundering (ML) / Terrorist Financing (TF) and to ensure the integrity and stability of the financial system, efforts are continuously being made both internationally and nationally, by way of prescribing various rules and regulations. [1]",
+     "cites": [
+      1
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "Reserve Bank had issued Reserve Bank of India (Small Finance Banks – Know Your Customer) Directions, 2025 dated November 28, 2025 (hereinafter referred to as the Directions) in compliance with the provisions of the Prevention of Money Laundering Act, 2002, and the Prevention of Money Laundering (Maintenance of Records) Rules, 2005. [2]",
+     "cites": [
+      2
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "(i) ‘Aadhaar number’ shall have the meaning assigned to it in clause (a) of section 2 of the Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (18 of 2016); [3]",
+     "cites": [
+      3
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "3. These directions shall be applicable to Commercial Banks (hereinafter collectively referred to as 'banks' and individually as a 'bank'). [4]",
+     "cites": [
+      4
+     ],
+     "support": 1.0,
+     "ok": true
+    },
+    {
+     "sentence": "2. Accordingly, in exercise of the powers conferred by sections 35A of the Banking Regulation Act, 1949, the Banking Regulation Act (AACS), 1949, read with section 56 of the Act ibid., section 10(2) read with section 18 of Payment and Settlement Systems Act 2007 (Act 51 of 2007), section 11(1) of the Foreign Exchange Management Act, 1999, Rule 9(14) of the Prevention of Money-Laundering (Maintenance of Records) Rules, 2005, and all other enabling laws in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified. [5]",
+     "cites": [
+      5
+     ],
+     "support": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "query": "zzzz qqqq",
+   "numbers": [],
+   "hybrid": [],
+   "bm25": [],
+   "dense": [],
+   "hybrid_nommr": [],
+   "sebi_only": [],
+   "answerable": false,
+   "prompt": "Question: zzzz qqqq\n\nSources:",
+   "extractive": "",
+   "verify": []
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "built_at": "2026-12-11T21:21:21Z",
+  "documents": 3,
+  "chunks": 8,
+  "dim": 32,
+  "model": "tiny-test",
+  "corpus_sha256": "f057d76b7eced7d303b1cc712d6036468bcfbc2f08974671a9d49fab014442c3",
+  "by_source": {
+    "RBI:master_direction": 1,
+    "RBI:notification": 1,
+    "SEBI:circular": 1
+  },
+  "newest": "2026-09-18",
+  "oldest": "2025-11-28",
+  "seconds": 0.0
+}
