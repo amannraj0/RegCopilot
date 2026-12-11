@@ -14,6 +14,8 @@ on:
       - "pipeline/src/regcopilot/chunking.py"
       - "pipeline/src/regcopilot/index.py"
       - "pipeline/src/regcopilot/embed.py"
+      - "pipeline/src/regcopilot/ingest.py"
+      - "pipeline/src/regcopilot/cli.py"
       - ".github/workflows/ingest.yml"
 
 permissions:
