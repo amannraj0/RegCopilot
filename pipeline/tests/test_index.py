@@ -10,7 +10,18 @@ from regcopilot.models import Block, Document
 
 
 def test_basic_tokenizer_matches_bert_rules():
-    assert basic_tokens("Résumé of KYC (FPIs), ₹1 crore!") == ["resume", "of", "kyc", "(", "fpis", ")", ",", "₹1", "crore", "!"]
+    assert basic_tokens("Résumé of KYC (FPIs), ₹1 crore!") == [
+        "resume",
+        "of",
+        "kyc",
+        "(",
+        "fpis",
+        ")",
+        ",",
+        "₹1",
+        "crore",
+        "!",
+    ]
 
 
 def test_wordpiece_and_unknown_words(tiny_model):
@@ -23,9 +34,15 @@ def test_wordpiece_and_unknown_words(tiny_model):
 
 
 def test_chunks_follow_structure():
-    blocks = [Block("h1", "Chapter I – Preliminary"), Block("p", "1. Short para.", "1"), Block("h2", "B. Applicability"),
-              Block("p", "3. " + "word " * 120, "3"), Block("p", "(a) clause of para 3."), Block("p", "4. " + "next " * 120, "4"),
-              Block("p", "5. " + "Long sentence here. " * 120, "5")]
+    blocks = [
+        Block("h1", "Chapter I – Preliminary"),
+        Block("p", "1. Short para.", "1"),
+        Block("h2", "B. Applicability"),
+        Block("p", "3. " + "word " * 120, "3"),
+        Block("p", "(a) clause of para 3."),
+        Block("p", "4. " + "next " * 120, "4"),
+        Block("p", "5. " + "Long sentence here. " * 120, "5"),
+    ]
     doc = Document("d", "RBI", "master_direction", "T", "2026-01-01", "u", blocks=blocks)
     chunks = chunk_document(doc)
     assert chunks[0].path == ["Chapter I – Preliminary"] and chunks[0].para == "1"

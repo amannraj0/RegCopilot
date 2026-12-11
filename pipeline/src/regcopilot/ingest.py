@@ -32,7 +32,9 @@ def load_corpus(corpus: Path) -> list[Document]:
     return sorted(docs, key=lambda d: (d.date, d.id), reverse=True)
 
 
-def run(config_path: Path, corpus: Path, cache: Path, report_path: Path, only: set[str] | None = None) -> dict[str, Any]:
+def run(
+    config_path: Path, corpus: Path, cache: Path, report_path: Path, only: set[str] | None = None
+) -> dict[str, Any]:
     cfg = tomllib.loads(config_path.read_text())
     client = PoliteClient(cache_dir=cache, min_interval=1.0)
     t0 = time.time()

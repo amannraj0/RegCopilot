@@ -79,7 +79,9 @@ def parse_page(html: str | bytes, url: str, kind: str, doc_id: str) -> Document 
     if td is None:
         return None
     body = td.find("td") or td
-    elements = [e for e in body.children if isinstance(e, Tag) and e.name in ("p", "table", "div", "ul", "ol", "h2", "h3")]
+    elements = [
+        e for e in body.children if isinstance(e, Tag) and e.name in ("p", "table", "div", "ul", "ol", "h2", "h3")
+    ]
 
     number = ref = date = title = ""
     blocks: list[Block] = []
@@ -109,7 +111,11 @@ def parse_page(html: str | bytes, url: str, kind: str, doc_id: str) -> Document 
                 continue
         if el.get("align") == "right" and "Previous Versions" in flat:
             continue
-        is_head = "head" in (el.get("class") or []) or (el.find("span", class_="head") is not None and len(flat) < 200 and el.get_text(strip=True) == el.find("span", class_="head").get_text(strip=True))  # type: ignore[union-attr]
+        is_head = "head" in (el.get("class") or []) or (
+            el.find("span", class_="head") is not None
+            and len(flat) < 200
+            and el.get_text(strip=True) == el.find("span", class_="head").get_text(strip=True)  # type: ignore[union-attr]
+        )
         if not seen_title and is_head:
             title = flat
             seen_title = True
@@ -122,7 +128,7 @@ def parse_page(html: str | bytes, url: str, kind: str, doc_id: str) -> Document 
         para = para_number(flat)
         blocks.append(Block("p", flat, para))
         for a in el.find_all("a", href=True):
-            href = a["href"]
+            href = str(a["href"])
             if (m2 := _MD_LINK.search(href)) is not None:
                 refs.append(f"rbi-md-{m2.group(1)}")
             elif (m3 := _NOTIF_LINK.search(href)) is not None:
@@ -136,7 +142,7 @@ def parse_page(html: str | bytes, url: str, kind: str, doc_id: str) -> Document 
     title = re.sub(r"\s*\(Updated as on [^)]*\)\s*$", "", title)
     pdf = ""
     for a in soup.select('a[href*="rdocs"]'):
-        href = a.get("href", "")
+        href = str(a.get("href") or "")
         if href.lower().endswith(".pdf") and "/notification/PDFs/" in href:
             pdf = href
             break
@@ -185,7 +191,7 @@ def list_master_directions(client: PoliteClient, include: list[str]) -> list[tup
     soup = BeautifulSoup(html, "lxml")
     found: dict[int, str] = {}
     for a in soup.select('a[href*="BS_ViewMasDirections.aspx?id="]'):
-        m = _MD_LINK.search(a["href"])
+        m = _MD_LINK.search(str(a["href"]))
         title = " ".join(a.get_text(" ").split())
         if m and any(pat.lower() in title.lower() for pat in include):
             found[int(m.group(1))] = title

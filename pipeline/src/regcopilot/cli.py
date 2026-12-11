@@ -21,7 +21,9 @@ def main(argv: list[str] | None = None) -> int:
 
     s = sub.add_parser("ingest", help="collect circulars from RBI and SEBI")
     s.add_argument("--config", type=Path, default=ROOT / "pipeline" / "ingest.toml")
-    s.add_argument("--only", nargs="*", help="rbi-notifications rbi-master-directions sebi-circulars sebi-master-circulars")
+    s.add_argument(
+        "--only", nargs="*", help="rbi-notifications rbi-master-directions sebi-circulars sebi-master-circulars"
+    )
     s.add_argument("--cache", type=Path, default=ROOT / ".cache" / "http")
 
     s = sub.add_parser("export-model", help="export the static embedding model for Python and TypeScript")
@@ -43,13 +45,17 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--port", type=int, default=8000)
 
     a = p.parse_args(argv)
-    logging.basicConfig(level=logging.INFO if a.verbose or a.cmd == "ingest" else logging.WARNING,
-                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.basicConfig(
+        level=logging.INFO if a.verbose or a.cmd == "ingest" else logging.WARNING,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
 
     if a.cmd == "ingest":
         from .ingest import run
 
-        report = run(a.config, DATA / "corpus", a.cache, DATA / "reports" / "ingest.json", set(a.only) if a.only else None)
+        report = run(
+            a.config, DATA / "corpus", a.cache, DATA / "reports" / "ingest.json", set(a.only) if a.only else None
+        )
         print(json.dumps(report, indent=2))
         return 0 if report["corpus"]["documents"] else 1
     if a.cmd == "export-model":

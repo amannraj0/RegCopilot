@@ -89,7 +89,7 @@ def pdf_blocks(data: bytes) -> list[Block]:
     for page in reader.pages:
         try:
             t = page.extract_text() or ""
-        except Exception as e:  # noqa: BLE001  (one bad page should not lose the document)
+        except Exception as e:
             log.warning("pdf page failed: %s", e)
             continue
         for raw in t.split("\n"):
@@ -110,7 +110,9 @@ def pdf_blocks(data: bytes) -> list[Block]:
 
     for s in lines:
         starts_para = bool(re.match(r"^(\d{1,3}(\.\d{1,3}){0,3}\.?|\([a-z0-9ivx]{1,4}\)|[a-z]\))\s+\S", s))
-        is_heading = (len(s) < 90 and (s.isupper() and len(s) > 6)) or bool(re.match(r"^(Annex(ure)?|Appendix|Schedule|Chapter|Part)\b", s))
+        is_heading = (len(s) < 90 and (s.isupper() and len(s) > 6)) or bool(
+            re.match(r"^(Annex(ure)?|Appendix|Schedule|Chapter|Part)\b", s)
+        )
         if is_heading:
             flush()
             blocks.append(Block("h2", s))
@@ -129,7 +131,7 @@ def fetch_circular(client: PoliteClient, kind: str, iso: str, url: str, title: s
         # Some list items link straight to a PDF with no circular page.
         import hashlib
 
-        sid = "p" + hashlib.sha1(url.encode()).hexdigest()[:10]
+        sid = "p" + hashlib.sha1(url.encode(), usedforsecurity=False).hexdigest()[:10]
         try:
             blocks = pdf_blocks(client.get(url))
         except FetchError as e:
@@ -141,8 +143,16 @@ def fetch_circular(client: PoliteClient, kind: str, iso: str, url: str, title: s
         nm0 = re.search(r"(?:Circular No\.?|No\.)\s*:?\s*([A-Z0-9][\w/().\-– ]{6,90}?\d{4})(?=\s|$)", head)
         number0 = nm0.group(1).strip() if nm0 else ""
         return Document(
-            id=f"{'sebi-mc' if kind == 'master_circular' else 'sebi-c'}-{sid}", regulator="SEBI", kind=kind,  # type: ignore[arg-type]
-            title=title, date=iso, url=url, number=number0, department=department_for(number0), pdf_url=url, blocks=blocks,
+            id=f"{'sebi-mc' if kind == 'master_circular' else 'sebi-c'}-{sid}",
+            regulator="SEBI",
+            kind=kind,  # type: ignore[arg-type]
+            title=title,
+            date=iso,
+            url=url,
+            number=number0,
+            department=department_for(number0),
+            pdf_url=url,
+            blocks=blocks,
         )
     m = re.search(r"_(\d+)\.html", url)
     if not m:
@@ -157,13 +167,13 @@ def fetch_circular(client: PoliteClient, kind: str, iso: str, url: str, title: s
         number = nm.group(1).strip()
     pdf = ""
     for f in soup.select("iframe[src]"):
-        src = f["src"]
+        src = str(f["src"])
         if "file=" in src:
             pdf = src.split("file=", 1)[1]
             break
     if not pdf:
         a = soup.select_one('a[href$=".pdf"][href*="attachdocs"]')
-        pdf = a["href"] if a else ""
+        pdf = str(a["href"]) if a else ""
     if not pdf:
         log.warning("no pdf for %s", url)
         return None

@@ -72,7 +72,7 @@ def chunk_document(doc: Document) -> list[Chunk]:
     return chunks
 
 
-def _split_long(b: Block, para: str, add, flush) -> None:  # type: ignore[no-untyped-def]
+def _split_long(b: Block, para: str, add, flush) -> None:
     sents = sentences(b.text) or [b.text]
     window: list[str] = []
     words = 0

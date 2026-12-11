@@ -55,4 +55,8 @@ def test_text_helpers():
     assert para_number("4.2 Applicability of") == "4.2"
     assert para_number("2026 onwards the") is None
     s = sentences("The limit is Rs. 50,000 per day. It applies from April 1, 2027. See para 5(1)(v) i.e. the rule.")
-    assert s == ["The limit is Rs. 50,000 per day.", "It applies from April 1, 2027.", "See para 5(1)(v) i.e. the rule."]
+    assert s == [
+        "The limit is Rs. 50,000 per day.",
+        "It applies from April 1, 2027.",
+        "See para 5(1)(v) i.e. the rule.",
+    ]

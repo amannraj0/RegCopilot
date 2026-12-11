@@ -27,6 +27,7 @@ import numpy as np
 from .chunking import chunk_document, embedding_text
 from .embed import StaticEmbedder, quantize_rows
 from .ingest import load_corpus
+from .models import Document
 from .text import keyword_tokens
 
 INDEX_VERSION = 1
@@ -35,9 +36,16 @@ K1, B = 1.2, 0.75
 DOC_FIELDS = ("id", "regulator", "kind", "title", "date", "url", "number", "ref", "department", "pdf_url", "references")
 
 
+def dedupe(docs: list[Document]) -> list[Document]:
+    """RBI publishes a Master Direction twice under one id: as a notification (frozen at issue) and as a
+    Master Direction page (kept up to date). Keep only the Master Direction so answers cite one copy."""
+    md_ids = {d.id.removeprefix("rbi-md-") for d in docs if d.id.startswith("rbi-md-")}
+    return [d for d in docs if not (d.id.startswith("rbi-n-") and d.id.removeprefix("rbi-n-") in md_ids)]
+
+
 def build(data: Path) -> dict[str, Any]:
     t0 = time.time()
-    docs = load_corpus(data / "corpus")
+    docs = dedupe(load_corpus(data / "corpus"))
     embedder = StaticEmbedder(data / "model")
     rows: list[list[Any]] = []
     texts: list[str] = []
@@ -71,8 +79,10 @@ def build(data: Path) -> dict[str, Any]:
         "dim": embedder.dim,
         "model": embedder.cfg["name"],
         "corpus_sha256": h.hexdigest(),
-        "by_source": {f"{r}:{k}": sum(1 for d in docs if d.regulator == r and d.kind == k)
-                      for r, k in sorted({(d.regulator, d.kind) for d in docs})},
+        "by_source": {
+            f"{r}:{k}": sum(1 for d in docs if d.regulator == r and d.kind == k)
+            for r, k in sorted({(d.regulator, d.kind) for d in docs})
+        },
         "newest": max((d.date for d in docs if d.date), default=None),
         "oldest": min((d.date for d in docs if d.date), default=None),
         "seconds": round(time.time() - t0, 1),
@@ -99,8 +109,10 @@ class BM25:
         for i, toks in enumerate(token_lists):
             for t in toks:
                 postings[t][i] = postings[t].get(i, 0) + 1
-        self.postings = {t: (np.fromiter(p.keys(), dtype=np.int64), np.fromiter(p.values(), dtype=np.float64))
-                         for t, p in postings.items()}
+        self.postings = {
+            t: (np.fromiter(p.keys(), dtype=np.int64), np.fromiter(p.values(), dtype=np.float64))
+            for t, p in postings.items()
+        }
 
     def idf(self, term: str) -> float:
         df = len(self.postings[term][0]) if term in self.postings else 0

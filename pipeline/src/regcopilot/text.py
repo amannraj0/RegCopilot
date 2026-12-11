@@ -23,9 +23,76 @@ def clean(text: str) -> str:
 
 
 STOPWORDS = frozenset(
-    """a an and are as at be been being by can could did do does for from had has have how i if in into is it its
-    may might must no not of on or our shall should so such than that the their them then there these they this
-    those to was were what when where which while who whom why will with would you your""".split()
+    [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "been",
+        "being",
+        "by",
+        "can",
+        "could",
+        "did",
+        "do",
+        "does",
+        "for",
+        "from",
+        "had",
+        "has",
+        "have",
+        "how",
+        "i",
+        "if",
+        "in",
+        "into",
+        "is",
+        "it",
+        "its",
+        "may",
+        "might",
+        "must",
+        "no",
+        "not",
+        "of",
+        "on",
+        "or",
+        "our",
+        "shall",
+        "should",
+        "so",
+        "such",
+        "than",
+        "that",
+        "the",
+        "their",
+        "them",
+        "then",
+        "there",
+        "these",
+        "they",
+        "this",
+        "those",
+        "to",
+        "was",
+        "were",
+        "what",
+        "when",
+        "where",
+        "which",
+        "while",
+        "who",
+        "whom",
+        "why",
+        "will",
+        "with",
+        "would",
+        "you",
+        "your",
+    ]
 )
 
 _TOKEN = re.compile(r"[a-z0-9]+")
@@ -96,6 +163,6 @@ def para_number(text: str) -> str | None:
     head = num.split(".")[0]
     if len(head) > 3 or (num.isdigit() and int(num) > 400):
         return None
-    if "." not in num and not text[len(num) : len(num) + 1] == ".":
+    if "." not in num and text[len(num) : len(num) + 1] != ".":
         return None  # a bare number like "2026 onwards" is not a paragraph number
     return num

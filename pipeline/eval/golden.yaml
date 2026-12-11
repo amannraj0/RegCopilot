@@ -1,0 +1,174 @@
+# Golden set for retrieval evaluation. Each question is written in plain words (not copied from the
+# circular), and lists the document(s) that answer it. Unanswerable questions check abstention.
+# Written against the corpus of 2026-12-11; questions whose documents leave the index are skipped.
+
+- id: q01
+  question: What Pillar 3 disclosures do commercial banks have to make about CVA risk?
+  relevant: [rbi-md-13729]
+- id: q02
+  question: When can an internal risk transfer hedging banking book interest rate risk be treated as a trading book instrument?
+  relevant: [rbi-md-13705]
+- id: q03
+  question: Must a bank do succession planning so the compliance officer post never stays vacant?
+  relevant: [rbi-md-13645]
+- id: q04
+  question: Which circular repealed the earlier concurrent audit instructions for commercial banks?
+  relevant: [rbi-md-13644]
+- id: q05
+  question: What are the focus areas of IT governance for banks?
+  relevant: [rbi-md-13643]
+- id: q06
+  question: Is multi-factor authentication mandatory for ATM cash withdrawals and digital fund transfers?
+  relevant: [rbi-md-13642]
+- id: q07
+  question: What is the Central Fraud Registry?
+  relevant: [rbi-md-13641]
+- id: q08
+  question: When does a bank's internal audit have to test 100 percent of transactions?
+  relevant: [rbi-md-13640]
+- id: q09
+  question: By when must weekly supervisory returns be submitted after the reference date?
+  relevant: [rbi-md-13638]
+- id: q10
+  question: What happens if someone discloses the identity of a whistleblower under the protected disclosure scheme?
+  relevant: [rbi-md-13637]
+- id: q11
+  question: What are the stage 1 and stage 2 expected credit loss floors for secured retail and corporate loans?
+  relevant: [rbi-md-13400]
+- id: q12
+  question: What collateral management policies must banks have for margin agreements with OTC derivative counterparties?
+  relevant: [rbi-md-13399]
+- id: q13
+  question: What qualifications and experience does a Deputy Internal Ombudsman need?
+  relevant: [rbi-md-13271]
+- id: q14
+  question: Can major shareholders from FATF non-compliant jurisdictions keep their stake in a bank?
+  relevant: [rbi-md-13166]
+- id: q15
+  question: In a bank amalgamation, which entity is the amalgamated entity and which is the amalgamating entity?
+  relevant: [rbi-md-13165]
+- id: q16
+  question: How many hours a day must a banking outlet provide services?
+  relevant: [rbi-md-13164]
+- id: q17
+  question: Can a commercial bank offer portfolio management services directly?
+  relevant: [rbi-md-13162]
+- id: q18
+  question: What is the age limit for elected directors on the board of a public sector bank?
+  relevant: [rbi-md-13161]
+- id: q19
+  question: Which liabilities are excluded when computing NDTL for CRR and SLR?
+  relevant: [rbi-md-13160]
+- id: q20
+  question: How should a bank derive notional ratings for unrated exposures in the supervisory review process?
+  relevant: [rbi-md-13159]
+- id: q21
+  question: What must a bank report to the Department of Supervision after issuing long-term infrastructure bonds?
+  relevant: [rbi-md-13158]
+- id: q22
+  question: What rules apply to penalties for premature withdrawal of FCNR(B) term deposits?
+  relevant: [rbi-md-13157]
+- id: q23
+  question: Can construction contractors executing contracts abroad get packing credit?
+  relevant: [rbi-md-13156]
+- id: q24
+  question: Can card issuers share cardholder transaction data with outsourcing partners?
+  relevant: [rbi-md-13155]
+- id: q25
+  question: How often does the Technical Working Group review credit information reporting formats?
+  relevant: [rbi-md-13154]
+- id: q26
+  question: Should country risk management cover non-funded exposures from foreign branches?
+  relevant: [rbi-md-13153]
+- id: q27
+  question: How should a bank treat exposure to a fund when it cannot identify the underlying assets?
+  relevant: [rbi-md-13152]
+- id: q28
+  question: How is the Swiss challenge mark-up decided when stressed loans are transferred as a resolution plan?
+  relevant: [rbi-md-13151]
+- id: q29
+  question: Which floating rate loans must be linked to an external benchmark rate?
+  relevant: [rbi-md-13149]
+- id: q30
+  question: How should government securities transactions be settled and reflected in the investment account?
+  relevant: [rbi-md-13148]
+- id: q31
+  question: When does a currency need its own interest rate risk computation under the asset liability management framework?
+  relevant: [rbi-md-13147]
+- id: q32
+  question: How often should the board policy on higher standard asset provisioning be reviewed?
+  relevant: [rbi-md-13146]
+- id: q33
+  question: How are funded interest term loans created during restructuring classified?
+  relevant: [rbi-md-13145]
+- id: q34
+  question: If a wilful defaulter is an individual, which entities are treated as associated with them?
+  relevant: [rbi-md-13144]
+- id: q35
+  question: How are weighted and unweighted values of liquidity coverage ratio components disclosed in the notes to accounts?
+  relevant: [rbi-md-13143]
+- id: q36
+  question: Does due diligence on an outsourcing service provider have to be repeated at renewal?
+  relevant: [rbi-md-13139]
+- id: q37
+  question: Is the use of funds raised through green deposits independently verified?
+  relevant: [rbi-md-13138]
+- id: q38
+  question: How many expatriates can a foreign bank branch employ without RBI approval?
+  relevant: [rbi-md-13136]
+- id: q39
+  question: What must banks do to train cash-handling staff on detecting counterfeit notes?
+  relevant: [rbi-n-13662]
+- id: q40
+  question: How often will the asset size threshold for identifying upper layer NBFCs be reviewed?
+  relevant: [rbi-n-13539]
+- id: q41
+  question: How long is the cooling-off period for a rural co-operative bank director after ten years on the board?
+  relevant: [rbi-n-13462]
+- id: q42
+  question: Do banks need a policy on mis-selling and compensation when selling third-party financial products?
+  relevant: [rbi-n-13485]
+- id: q43
+  question: Do the cyber resilience directions for payment system operators cover their links with payment gateways and vendors?
+  relevant: [rbi-n-13751]
+- id: q44
+  question: Who decides the maximum tenure of external concurrent auditors at a small finance bank?
+  relevant: [rbi-n-13635]
+- id: q45
+  question: From when do the instructions on novation of OTC derivative contracts apply?
+  relevant: [rbi-n-13706]
+- id: q46
+  question: Do the rules on recovery agents also apply to collecting dues from borrowers who are not in default?
+  relevant: [rbi-n-13665]
+- id: q47
+  question: How are share-linked instruments treated in bank executive variable pay?
+  relevant: [rbi-n-13648, rbi-md-13161]
+- id: q48
+  question: What does the Know Your Customer direction say about wire transfers from card or prepaid instrument purchases?
+  relevant: [rbi-md-13141]
+
+# Unanswerable: nothing in the index answers these, so the assistant should decline.
+- id: u01
+  question: What is the best recipe for chicken biryani?
+  answerable: false
+- id: u02
+  question: Who won the cricket world cup final?
+  answerable: false
+- id: u03
+  question: How do I reset the password on my Gmail account?
+  answerable: false
+- id: u04
+  question: What is the boiling point of mercury?
+  answerable: false
+- id: u05
+  question: Recommend a good laptop for programming under fifty thousand rupees
+  answerable: false
+- id: u06
+  question: What is the plot of the movie Inception?
+  answerable: false
+- id: u07
+  question: How many moons does Jupiter have?
+  answerable: false
+- id: u08
+  question: Translate good morning into Japanese
+  answerable: false

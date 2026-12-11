@@ -49,3 +49,7 @@ ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003", "B008"]
 python_version = "3.12"
 ignore_missing_imports = true
 warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["model2vec", "sentence_transformers"]
+ignore_missing_imports = true

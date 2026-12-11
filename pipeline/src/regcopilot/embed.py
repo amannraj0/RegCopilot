@@ -80,7 +80,9 @@ class StaticEmbedder:
         self.unk_id = self.vocab.get(cfg["unk_token"], -1)
         q = np.fromfile(model_dir / "embeddings.i8", dtype=np.int8).reshape(len(vocab), self.dim)
         scales = np.fromfile(model_dir / "scales.f32", dtype=np.float32)
-        self.matrix = q.astype(np.float64) * scales.astype(np.float64)[:, None]  # float64: same arithmetic as TypeScript
+        self.matrix = (
+            q.astype(np.float64) * scales.astype(np.float64)[:, None]
+        )  # float64: same arithmetic as TypeScript
 
     def wordpiece(self, word: str) -> list[int]:
         if len(word) > self.max_chars:
@@ -185,8 +187,11 @@ def export_model(name: str, out: Path) -> None:
     for a, b in zip(mine, ref, strict=True):
         na, nb = np.linalg.norm(a), np.linalg.norm(b)
         cos.append(1.0 if na == nb == 0 else float(a @ b / (na * nb)))
-    (out / "check.json").write_text(json.dumps({"sentences": CHECK_SENTENCES, "reference": ref.round(6).tolist(),
-                                                "cosine_vs_reference": cos}, indent=1))
+    (out / "check.json").write_text(
+        json.dumps(
+            {"sentences": CHECK_SENTENCES, "reference": ref.round(6).tolist(), "cosine_vs_reference": cos}, indent=1
+        )
+    )
     worst = min(cos)
     print(f"exported {name}: vocab={len(vocab)} dim={emb.shape[1]} min cosine vs model2vec={worst:.5f}")
     assert worst > 0.995, "re-implementation does not match Model2Vec"
