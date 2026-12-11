@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "built_at": "2026-12-11T21:14:33Z",
+  "documents": 464,
+  "chunks": 9967,
+  "dim": 256,
+  "model": "minishlab/potion-base-8M",
+  "corpus_sha256": "e8f7f8b7e9b2bd5d29c182cb57ca16916bbd97c6ab454126ded8806e2e5bb76e",
+  "by_source": {
+    "RBI:master_direction": 45,
+    "RBI:notification": 419
+  },
+  "newest": "2026-12-10",
+  "oldest": "2025-11-28",
+  "seconds": 12.5
+}
