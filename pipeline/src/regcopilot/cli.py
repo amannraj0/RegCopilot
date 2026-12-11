@@ -5,10 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]  # repository root
+# The repository root: where the command is run from, unless REGCOPILOT_ROOT says otherwise.
+ROOT = Path(os.environ.get("REGCOPILOT_ROOT", Path.cwd())).resolve()
 DATA = ROOT / "data"
 
 
