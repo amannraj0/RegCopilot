@@ -1,0 +1,973 @@
+{
+  "generated_at": "2026-12-11T21:18:24Z",
+  "index": {
+    "version": 1,
+    "built_at": "2026-12-11T21:17:54Z",
+    "documents": 451,
+    "chunks": 9164,
+    "dim": 256,
+    "model": "minishlab/potion-base-8M",
+    "corpus_sha256": "60480d8eeab0a78faa6a3c082409f04ffbba4c5143d79af436a9b621cf779b01",
+    "by_source": {
+      "RBI:master_direction": 45,
+      "RBI:notification": 406
+    },
+    "newest": "2026-12-10",
+    "oldest": "2025-11-28",
+    "seconds": 8.4
+  },
+  "summary": {
+    "bm25": {
+      "recall@1": 0.75,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.866,
+      "ndcg@10": 0.898,
+      "p50_ms": 0.78,
+      "p95_ms": 1.0
+    },
+    "dense": {
+      "recall@1": 0.625,
+      "recall@5": 0.958,
+      "recall@10": 0.979,
+      "mrr@10": 0.756,
+      "ndcg@10": 0.803,
+      "p50_ms": 1.69,
+      "p95_ms": 1.92
+    },
+    "hybrid_no_mmr": {
+      "recall@1": 0.729,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.84,
+      "ndcg@10": 0.873,
+      "p50_ms": 2.47,
+      "p95_ms": 3.94
+    },
+    "hybrid": {
+      "recall@1": 0.729,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.84,
+      "ndcg@10": 0.873,
+      "p50_ms": 3.6,
+      "p95_ms": 6.13
+    },
+    "abstention": {
+      "answered_when_answerable": 1.0,
+      "declined_when_unanswerable": 1.0,
+      "answerable_questions": 48,
+      "unanswerable_questions": 8
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What Pillar 3 disclosures do commercial banks have to make about CVA risk?",
+      "relevant": [
+        "rbi-md-13729"
+      ],
+      "top": [
+        "rbi-md-13729",
+        "rbi-md-13159",
+        "rbi-n-13646",
+        "rbi-md-13705",
+        "rbi-md-13399"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q02",
+      "question": "When can an internal risk transfer hedging banking book interest rate risk be treated as a trading book instrument?",
+      "relevant": [
+        "rbi-md-13705"
+      ],
+      "top": [
+        "rbi-md-13705",
+        "rbi-md-13159",
+        "rbi-md-13137",
+        "rbi-md-13148",
+        "rbi-md-13143"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q03",
+      "question": "Must a bank do succession planning so the compliance officer post never stays vacant?",
+      "relevant": [
+        "rbi-md-13645"
+      ],
+      "top": [
+        "rbi-n-13627",
+        "rbi-n-13618",
+        "rbi-md-13645",
+        "rbi-n-13636",
+        "rbi-n-13609"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.333,
+      "ndcg@10": 0.5
+    },
+    {
+      "id": "q04",
+      "question": "Which circular repealed the earlier concurrent audit instructions for commercial banks?",
+      "relevant": [
+        "rbi-md-13644"
+      ],
+      "top": [
+        "rbi-n-13617",
+        "rbi-md-13644",
+        "rbi-n-13626",
+        "rbi-n-13635",
+        "rbi-n-13608"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.631
+    },
+    {
+      "id": "q05",
+      "question": "What are the focus areas of IT governance for banks?",
+      "relevant": [
+        "rbi-md-13643"
+      ],
+      "top": [
+        "rbi-n-13625",
+        "rbi-n-13634",
+        "rbi-md-13643",
+        "rbi-n-13592",
+        "rbi-n-13597"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.333,
+      "ndcg@10": 0.5
+    },
+    {
+      "id": "q06",
+      "question": "Is multi-factor authentication mandatory for ATM cash withdrawals and digital fund transfers?",
+      "relevant": [
+        "rbi-md-13642"
+      ],
+      "top": [
+        "rbi-n-13624",
+        "rbi-md-13140",
+        "rbi-n-13633",
+        "rbi-md-13642",
+        "rbi-n-13591"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@10": 0.431
+    },
+    {
+      "id": "q07",
+      "question": "What is the Central Fraud Registry?",
+      "relevant": [
+        "rbi-md-13641"
+      ],
+      "top": [
+        "rbi-n-13623",
+        "rbi-n-13607",
+        "rbi-md-13641",
+        "rbi-n-13596",
+        "rbi-n-13632"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.333,
+      "ndcg@10": 0.5
+    },
+    {
+      "id": "q08",
+      "question": "When does a bank's internal audit have to test 100 percent of transactions?",
+      "relevant": [
+        "rbi-md-13640"
+      ],
+      "top": [
+        "rbi-n-13626",
+        "rbi-n-13622",
+        "rbi-md-13640",
+        "rbi-n-13617",
+        "rbi-n-13631"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.333,
+      "ndcg@10": 0.5
+    },
+    {
+      "id": "q09",
+      "question": "By when must weekly supervisory returns be submitted after the reference date?",
+      "relevant": [
+        "rbi-md-13638"
+      ],
+      "top": [
+        "rbi-n-13587",
+        "rbi-md-13638",
+        "rbi-n-13629",
+        "rbi-n-13595",
+        "rbi-n-13584"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.631
+    },
+    {
+      "id": "q10",
+      "question": "What happens if someone discloses the identity of a whistleblower under the protected disclosure scheme?",
+      "relevant": [
+        "rbi-md-13637"
+      ],
+      "top": [
+        "rbi-n-13619",
+        "rbi-md-13637",
+        "rbi-n-13628",
+        "rbi-n-13603",
+        "rbi-n-13646"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.631
+    },
+    {
+      "id": "q11",
+      "question": "What are the stage 1 and stage 2 expected credit loss floors for secured retail and corporate loans?",
+      "relevant": [
+        "rbi-md-13400"
+      ],
+      "top": [
+        "rbi-md-13400",
+        "rbi-n-13393",
+        "rbi-md-13143",
+        "rbi-md-13156",
+        "rbi-md-13147"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q12",
+      "question": "What collateral management policies must banks have for margin agreements with OTC derivative counterparties?",
+      "relevant": [
+        "rbi-md-13399"
+      ],
+      "top": [
+        "rbi-md-13399",
+        "rbi-md-13159",
+        "rbi-md-13137",
+        "rbi-n-13730",
+        "rbi-n-13743"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q13",
+      "question": "What qualifications and experience does a Deputy Internal Ombudsman need?",
+      "relevant": [
+        "rbi-md-13271"
+      ],
+      "top": [
+        "rbi-md-13271",
+        "rbi-md-13154",
+        "rbi-md-13161",
+        "rbi-md-13143",
+        "rbi-n-13613"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q14",
+      "question": "Can major shareholders from FATF non-compliant jurisdictions keep their stake in a bank?",
+      "relevant": [
+        "rbi-md-13166"
+      ],
+      "top": [
+        "rbi-n-13502",
+        "rbi-md-13166",
+        "rbi-md-13141",
+        "rbi-md-13156",
+        "rbi-n-13779"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.631
+    },
+    {
+      "id": "q15",
+      "question": "In a bank amalgamation, which entity is the amalgamated entity and which is the amalgamating entity?",
+      "relevant": [
+        "rbi-md-13165"
+      ],
+      "top": [
+        "rbi-md-13165",
+        "rbi-md-13639",
+        "rbi-n-13623",
+        "rbi-n-13590",
+        "rbi-n-13602"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q16",
+      "question": "How many hours a day must a banking outlet provide services?",
+      "relevant": [
+        "rbi-md-13164"
+      ],
+      "top": [
+        "rbi-md-13164",
+        "rbi-md-13140",
+        "rbi-md-13147",
+        "rbi-md-13163",
+        "rbi-n-13485"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q17",
+      "question": "Can a commercial bank offer portfolio management services directly?",
+      "relevant": [
+        "rbi-md-13162"
+      ],
+      "top": [
+        "rbi-md-13162",
+        "rbi-md-13148",
+        "rbi-md-13164",
+        "rbi-md-13138",
+        "rbi-md-13139"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q18",
+      "question": "What is the age limit for elected directors on the board of a public sector bank?",
+      "relevant": [
+        "rbi-md-13161"
+      ],
+      "top": [
+        "rbi-md-13161",
+        "rbi-md-13153",
+        "rbi-md-13159",
+        "rbi-md-13641",
+        "rbi-md-13165"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q19",
+      "question": "Which liabilities are excluded when computing NDTL for CRR and SLR?",
+      "relevant": [
+        "rbi-md-13160"
+      ],
+      "top": [
+        "rbi-md-13160",
+        "rbi-md-13639",
+        "rbi-n-13621",
+        "rbi-n-13605",
+        "rbi-n-13630"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q20",
+      "question": "How should a bank derive notional ratings for unrated exposures in the supervisory review process?",
+      "relevant": [
+        "rbi-md-13159"
+      ],
+      "top": [
+        "rbi-md-13159",
+        "rbi-md-13399",
+        "rbi-md-13137",
+        "rbi-n-13730",
+        "rbi-md-13729"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q21",
+      "question": "What must a bank report to the Department of Supervision after issuing long-term infrastructure bonds?",
+      "relevant": [
+        "rbi-md-13158"
+      ],
+      "top": [
+        "rbi-md-13158",
+        "rbi-md-13148",
+        "rbi-n-13762",
+        "rbi-md-13639",
+        "rbi-md-13645"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q22",
+      "question": "What rules apply to penalties for premature withdrawal of FCNR(B) term deposits?",
+      "relevant": [
+        "rbi-md-13157"
+      ],
+      "top": [
+        "rbi-md-13157",
+        "rbi-md-13140",
+        "rbi-md-13147",
+        "rbi-md-13137",
+        "rbi-md-13138"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q23",
+      "question": "Can construction contractors executing contracts abroad get packing credit?",
+      "relevant": [
+        "rbi-md-13156"
+      ],
+      "top": [
+        "rbi-md-13156",
+        "rbi-md-13399",
+        "rbi-n-13552",
+        "rbi-md-13139"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q24",
+      "question": "Can card issuers share cardholder transaction data with outsourcing partners?",
+      "relevant": [
+        "rbi-md-13155"
+      ],
+      "top": [
+        "rbi-md-13155",
+        "rbi-n-13760",
+        "rbi-md-13139"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q25",
+      "question": "How often does the Technical Working Group review credit information reporting formats?",
+      "relevant": [
+        "rbi-md-13154"
+      ],
+      "top": [
+        "rbi-md-13154",
+        "rbi-md-13140",
+        "rbi-n-13630",
+        "rbi-n-13522",
+        "rbi-md-13639"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q26",
+      "question": "Should country risk management cover non-funded exposures from foreign branches?",
+      "relevant": [
+        "rbi-md-13153"
+      ],
+      "top": [
+        "rbi-md-13152",
+        "rbi-md-13153",
+        "rbi-md-13146",
+        "rbi-md-13399",
+        "rbi-md-13143"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.631
+    },
+    {
+      "id": "q27",
+      "question": "How should a bank treat exposure to a fund when it cannot identify the underlying assets?",
+      "relevant": [
+        "rbi-md-13152"
+      ],
+      "top": [
+        "rbi-md-13152",
+        "rbi-md-13399",
+        "rbi-md-13147",
+        "rbi-md-13159"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q28",
+      "question": "How is the Swiss challenge mark-up decided when stressed loans are transferred as a resolution plan?",
+      "relevant": [
+        "rbi-md-13151"
+      ],
+      "top": [
+        "rbi-md-13151",
+        "rbi-md-13145",
+        "rbi-md-13144",
+        "rbi-n-13412",
+        "rbi-md-13143"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q29",
+      "question": "Which floating rate loans must be linked to an external benchmark rate?",
+      "relevant": [
+        "rbi-md-13149"
+      ],
+      "top": [
+        "rbi-md-13149",
+        "rbi-md-13140",
+        "rbi-md-13157",
+        "rbi-md-13137",
+        "rbi-md-13156"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q30",
+      "question": "How should government securities transactions be settled and reflected in the investment account?",
+      "relevant": [
+        "rbi-md-13148"
+      ],
+      "top": [
+        "rbi-md-13148",
+        "rbi-n-13779",
+        "rbi-md-13162",
+        "rbi-md-13143",
+        "rbi-md-13160"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q31",
+      "question": "When does a currency need its own interest rate risk computation under the asset liability management framework?",
+      "relevant": [
+        "rbi-md-13147"
+      ],
+      "top": [
+        "rbi-md-13147",
+        "rbi-md-13150",
+        "rbi-md-13137",
+        "rbi-n-13538",
+        "rbi-n-13531"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q32",
+      "question": "How often should the board policy on higher standard asset provisioning be reviewed?",
+      "relevant": [
+        "rbi-md-13146"
+      ],
+      "top": [
+        "rbi-md-13146",
+        "rbi-n-13782",
+        "rbi-md-13159",
+        "rbi-md-13153",
+        "rbi-md-13145"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q33",
+      "question": "How are funded interest term loans created during restructuring classified?",
+      "relevant": [
+        "rbi-md-13145"
+      ],
+      "top": [
+        "rbi-md-13145",
+        "rbi-md-13149",
+        "rbi-md-13400",
+        "rbi-md-13143",
+        "rbi-md-13156"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q34",
+      "question": "If a wilful defaulter is an individual, which entities are treated as associated with them?",
+      "relevant": [
+        "rbi-md-13144"
+      ],
+      "top": [
+        "rbi-md-13144",
+        "rbi-md-13145",
+        "rbi-n-13384",
+        "rbi-n-13623",
+        "rbi-md-13400"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q35",
+      "question": "How are weighted and unweighted values of liquidity coverage ratio components disclosed in the notes to accounts?",
+      "relevant": [
+        "rbi-md-13143"
+      ],
+      "top": [
+        "rbi-md-13143",
+        "rbi-n-13621",
+        "rbi-md-13147",
+        "rbi-n-13630",
+        "rbi-md-13639"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q36",
+      "question": "Does due diligence on an outsourcing service provider have to be repeated at renewal?",
+      "relevant": [
+        "rbi-md-13139"
+      ],
+      "top": [
+        "rbi-md-13139",
+        "rbi-n-13616",
+        "rbi-n-13592",
+        "rbi-n-13625",
+        "rbi-n-13782"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q37",
+      "question": "Is the use of funds raised through green deposits independently verified?",
+      "relevant": [
+        "rbi-md-13138"
+      ],
+      "top": [
+        "rbi-md-13143",
+        "rbi-md-13138",
+        "rbi-md-13136",
+        "rbi-md-13147",
+        "rbi-n-13752"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.631
+    },
+    {
+      "id": "q38",
+      "question": "How many expatriates can a foreign bank branch employ without RBI approval?",
+      "relevant": [
+        "rbi-md-13136"
+      ],
+      "top": [
+        "rbi-md-13136",
+        "rbi-md-13319",
+        "rbi-md-13156",
+        "rbi-md-13164",
+        "rbi-md-13139"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q39",
+      "question": "What must banks do to train cash-handling staff on detecting counterfeit notes?",
+      "relevant": [
+        "rbi-n-13662"
+      ],
+      "top": [
+        "rbi-n-13662",
+        "rbi-n-13610",
+        "rbi-md-13642",
+        "rbi-n-13624",
+        "rbi-n-13633"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q40",
+      "question": "How often will the asset size threshold for identifying upper layer NBFCs be reviewed?",
+      "relevant": [
+        "rbi-n-13539"
+      ],
+      "top": [
+        "rbi-n-13590",
+        "rbi-n-13592",
+        "rbi-n-13586",
+        "rbi-n-13539",
+        "rbi-n-13587"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "ndcg@10": 0.431
+    },
+    {
+      "id": "q41",
+      "question": "How long is the cooling-off period for a rural co-operative bank director after ten years on the board?",
+      "relevant": [
+        "rbi-n-13462"
+      ],
+      "top": [
+        "rbi-n-13462",
+        "rbi-n-13461",
+        "rbi-n-13525",
+        "rbi-n-13783",
+        "rbi-md-13156"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q42",
+      "question": "Do banks need a policy on mis-selling and compensation when selling third-party financial products?",
+      "relevant": [
+        "rbi-n-13485"
+      ],
+      "top": [
+        "rbi-n-13485",
+        "rbi-n-13487",
+        "rbi-n-13492",
+        "rbi-n-13489",
+        "rbi-n-13486"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q43",
+      "question": "Do the cyber resilience directions for payment system operators cover their links with payment gateways and vendors?",
+      "relevant": [
+        "rbi-n-13751"
+      ],
+      "top": [
+        "rbi-n-13751",
+        "rbi-n-13624",
+        "rbi-n-13633",
+        "rbi-md-13642",
+        "rbi-n-13615"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q44",
+      "question": "Who decides the maximum tenure of external concurrent auditors at a small finance bank?",
+      "relevant": [
+        "rbi-n-13635"
+      ],
+      "top": [
+        "rbi-n-13635",
+        "rbi-n-13626",
+        "rbi-n-13608",
+        "rbi-md-13644",
+        "rbi-n-13617"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q45",
+      "question": "From when do the instructions on novation of OTC derivative contracts apply?",
+      "relevant": [
+        "rbi-n-13706"
+      ],
+      "top": [
+        "rbi-n-13552",
+        "rbi-n-13706",
+        "rbi-md-13145",
+        "rbi-md-13137",
+        "rbi-md-13159"
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.631
+    },
+    {
+      "id": "q46",
+      "question": "Do the rules on recovery agents also apply to collecting dues from borrowers who are not in default?",
+      "relevant": [
+        "rbi-n-13665"
+      ],
+      "top": [
+        "rbi-n-13665",
+        "rbi-n-13671",
+        "rbi-n-13672",
+        "rbi-n-13668",
+        "rbi-n-13667"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    },
+    {
+      "id": "q47",
+      "question": "How are share-linked instruments treated in bank executive variable pay?",
+      "relevant": [
+        "rbi-n-13648",
+        "rbi-md-13161"
+      ],
+      "top": [
+        "rbi-md-13161",
+        "rbi-md-13159",
+        "rbi-md-13143",
+        "rbi-n-13650",
+        "rbi-md-13148"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.613
+    },
+    {
+      "id": "q48",
+      "question": "What does the Know Your Customer direction say about wire transfers from card or prepaid instrument purchases?",
+      "relevant": [
+        "rbi-md-13141"
+      ],
+      "top": [
+        "rbi-md-13141",
+        "rbi-md-13155",
+        "rbi-n-13760",
+        "rbi-n-13751"
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0
+    }
+  ]
+}
