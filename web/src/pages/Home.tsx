@@ -79,8 +79,8 @@ export default function Home({ box, onPick }: { box: ReactNode; onPick: (q: stri
         <Reveal>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-rule bg-rule lg:grid-cols-5">
             {[
-              { v: stats?.documents ?? 451, l: "documents indexed", f: undefined },
-              { v: stats?.chunks ?? 9164, l: "passages searched per question", f: undefined },
+              { v: stats?.documents ?? 480, l: "documents indexed", f: undefined },
+              { v: stats?.chunks ?? 9495, l: "passages searched per question", f: undefined },
               { v: 100, l: "right document in the top 5", f: (n: number) => `${Math.round(n)}%` },
               { v: 8, l: "of 8 trick questions declined", f: (n: number) => `${Math.round(n)}/8` },
               { v: 3, l: "milliseconds to search", f: (n: number) => `~${Math.round(n)} ms` },
@@ -358,7 +358,7 @@ function DemoWindow() {
             {typed}{phase === 0 && <span className="caret" />}
           </div>
           <div className="mt-4 flex flex-wrap gap-2 text-[12px]">
-            {["Searching 9,164 passages", "Writing", "Checking citations"].map((s, i) => {
+            {["Searching 9,000+ passages", "Writing", "Checking citations"].map((s, i) => {
               const done = phase > i + 1 || (i === 2 && phase === 3);
               const active = phase === i + 1 && !(i === 2 && phase === 3);
               return (

@@ -42,8 +42,8 @@
 
 **What RegCopilot does.** It works like a librarian who has read every RBI circular:
 
-1. 📚 **It reads everything.** Every Monday, a robot downloads RBI’s new circulars and rules and adds them to the library. Today that’s **451 documents**, split into **9,164 small passages**.
-2. 🔎 **It finds the right paragraphs.** When you ask a question, it searches all 9,164 passages in about **3 milliseconds** and picks the 6 most relevant.
+1. 📚 **It reads everything.** Every Monday, a robot downloads RBI’s new circulars and rules and adds them to the library. As of December 2026 that’s **480 documents**, split into **about 9,500 small passages**.
+2. 🔎 **It finds the right paragraphs.** When you ask a question, it searches all of them in about **3 milliseconds** and picks the 6 most relevant.
 3. ✍️ **It answers only from those paragraphs.** Every sentence of the answer gets a number like **[1]** pointing to the paragraph it came from.
 4. ✅ **It checks its own work.** Each sentence is compared with the paragraph it cites. If a sentence isn’t backed up, it gets flagged. If the library has no answer, it says **“I couldn’t find this”** instead of guessing.
 
@@ -69,7 +69,7 @@ Open **[reg-copilot-eta.vercel.app](https://reg-copilot-eta.vercel.app)** and cl
 **Things to try once you’re in:**
 - Hover or tap a blue number like **1** to open the source with the sentence highlighted.
 - Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> to search any circular by name or number.
-- Open **Library** to browse all 451 documents, or **Quality** to see how accurate the search is.
+- Open **Library** to browse every document, or **Quality** to see how accurate the search is.
 - Switch between light and dark mode with the moon icon.
 
 ---
@@ -120,7 +120,7 @@ I wrote **48 questions** whose answering document I know, plus **8 trick questio
 | Right document in the top 5 | **100%** (48/48) | For every question, the document with the answer was among the first five results |
 | Right document ranked **first** | **73%** | Most of the time it was the very first result |
 | Trick questions declined | **100%** (8/8) | It never invented an answer to an off-topic question |
-| Search time | **~3 ms** | Searching 9,164 passages takes about three thousandths of a second |
+| Search time | **~3 ms** | Searching about 9,500 passages takes about three thousandths of a second |
 | Python and TypeScript engines agree | **56/56** | The website gives exactly the same results as the reference implementation |
 
 <details>
@@ -142,13 +142,13 @@ I wrote **48 questions** whose answering document I know, plus **8 trick questio
 
 ```mermaid
 flowchart LR
-    A["📚 <b>1. Read</b><br/>Download RBI circulars<br/>every Monday"] --> B["✂️ <b>2. Split</b><br/>Cut them into<br/>9,164 short passages"]
+    A["📚 <b>1. Read</b><br/>Download RBI circulars<br/>every Monday"] --> B["✂️ <b>2. Split</b><br/>Cut them into<br/>~9,500 short passages"]
     B --> C["🔎 <b>3. Find</b><br/>Pick the 6 passages that<br/>best match your question"]
     C --> D["✍️ <b>4. Answer</b><br/>Write the answer from those<br/>6 only, citing each sentence"]
     D --> E["✅ <b>5. Check</b><br/>Verify every citation,<br/>flag anything unsupported"]
 ```
 
-**An analogy.** Imagine a law library with 451 thick books.
+**An analogy.** Imagine a law library with nearly 500 thick books.
 - Instead of reading whole books, a librarian has cut every book into **index cards**, one paragraph per card. Each card remembers which book, chapter and paragraph number it came from.
 - When you ask a question, the librarian pulls **two kinds of cards**: ones that contain your exact words (like “FCNR(B)” or “Rs 50,000”), and ones that *mean* the same thing even if worded differently. The best six cards go on the desk.
 - The librarian writes your answer **using only those six cards** and writes the card number after every sentence.
@@ -199,7 +199,7 @@ sequenceDiagram
     U->>B: Types a question, presses Enter
     B->>F: POST /api/ask (streaming)
     F->>F: Tokenise and embed the query (< 1 ms)
-    F->>F: BM25 + dense search over 9,164 passages, RRF fusion, MMR diversity (~3 ms)
+    F->>F: BM25 + dense search over ~9,500 passages, RRF fusion, MMR diversity (~3 ms)
     F-->>B: event: sources (6 passages with chapter + ¶)
     alt passages not relevant enough
         F-->>B: event: token "I couldn't find this…"
@@ -298,7 +298,7 @@ Instead of waiting for the whole answer, the server sends pieces as they’re re
 
 | Decision | Why | What I gave up / the alternative |
 |---|---|---|
-| **No vector database**; the index ships inside the serverless function | 9,164 × 256 int8 = 2.3 MB. Exact brute-force search takes ~2 ms, faster than a network call to a hosted vector DB, and free | At ~1M passages I’d move to an ANN index (HNSW via pgvector or Qdrant). The engine interface is ready for that swap |
+| **No vector database**; the index ships inside the serverless function | ~9,500 × 256 int8 ≈ 2.4 MB. Exact brute-force search takes ~2 ms, faster than a network call to a hosted vector DB, and free | At ~1M passages I’d move to an ANN index (HNSW via pgvector or Qdrant). The engine interface is ready for that swap |
 | **Static embeddings (8M params)** instead of a transformer | Query encoding is a table lookup (< 1 ms, no GPU), so it fits a free serverless tier | Somewhat lower meaning-search quality. `regcopilot eval --compare` benchmarks a 33M-param model to quantify it |
 | **Hybrid search** (BM25 + dense) | Regulatory text is full of exact defined terms, *and* users paraphrase. Each method covers the other’s blind spot | More moving parts than either alone |
 | **Two engines**: Python builds and evaluates, TypeScript serves | Python has the best data and ML tooling; TypeScript runs natively in serverless functions with fast cold starts | Duplication risk, handled by a parity test suite that must match to 1e-7 |
