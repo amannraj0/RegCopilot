@@ -136,6 +136,11 @@ regcopilot ask "Can a bank offer portfolio management services directly?"
 
 Set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` for written answers locally; without one you get quote-only answers. On Netlify the AI Gateway provides these automatically.
 
+### Deploy
+
+* **Netlify** (primary): import the repo; `netlify.toml` configures the build, the function and the bundled index. Netlify AI Gateway supplies model keys, so written answers work with no setup.
+* **Vercel**: import the repo; `vercel.json` runs `npm run build:vercel`, which writes a [Build Output API](https://vercel.com/docs/build-output-api/v3) bundle (static app + one streaming Node function with the index, via [`deploy/vercel`](deploy/vercel)). Add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the project settings for written answers; without one the app answers with verbatim quotes and says so.
+
 Tests: `npm test` (TypeScript engine and parity) and `cd pipeline && pytest` (pipeline, retrieval and property tests).
 
 ## Project layout

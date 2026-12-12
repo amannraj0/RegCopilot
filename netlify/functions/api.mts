@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import {
-  ABSTAIN_TEXT, type Filters, type Mode, buildPrompt, extractive, getIndex, isAnswerable, openStream,
+  ABSTAIN_TEXT, type Filters, type Mode, buildPrompt, extractive, getIndex, isAnswerable, openStream, providers,
   resolveDataDir, search, sourcesFor, verify,
 } from "../../engine/src/mod.js";
 
@@ -73,7 +73,7 @@ export default async (req: Request, context: Context): Promise<Response> => {
         if (d.department) departments[d.department] = (departments[d.department] ?? 0) + 1;
         if (d.date) months[d.date.slice(0, 7)] = (months[d.date.slice(0, 7)] ?? 0) + 1;
       }
-      return json({ ...ix.manifest, departments, months }, 200, CACHE_PUBLIC);
+      return json({ ...ix.manifest, departments, months, generation: providers().length > 0 }, 200, CACHE_PUBLIC);
     }
     if (req.method === "GET" && route === "/eval") {
       const p = join(resolveDataDir(), "eval", "report.json");

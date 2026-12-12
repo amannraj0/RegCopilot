@@ -182,7 +182,9 @@ function AskBox({ value, onChange, onSubmit, busy, onStop, filters, setFilters, 
   filters: Filters; setFilters: (f: Filters) => void; generate: boolean; setGenerate: (g: boolean) => void; onlyTitle: string; large: boolean;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
-  const names = sourceNames(useStats());
+  const stats = useStats();
+  const names = sourceNames(stats);
+  const canWrite = stats?.generation !== false;
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -209,7 +211,7 @@ function AskBox({ value, onChange, onSubmit, busy, onStop, filters, setFilters, 
         className={`block w-full resize-none bg-transparent focus-visible:outline-none px-4 pt-4 text-ink outline-none placeholder:text-ink-3 ${large ? "min-h-[84px] text-[18px] leading-relaxed" : "text-[16px] leading-normal"}`} />
       <div className="flex flex-wrap items-center gap-2 px-2.5 pt-1 pb-2.5">
         <FilterButton value={filters} onChange={setFilters} />
-        <div className="inline-flex rounded-lg bg-sunk p-0.5 text-[13px] font-medium" role="radiogroup" aria-label="Answer style">
+        {canWrite ? <div className="inline-flex rounded-lg bg-sunk p-0.5 text-[13px] font-medium" role="radiogroup" aria-label="Answer style">
           <button type="button" role="radio" aria-checked={generate} onClick={() => setGenerate(true)}
             className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 ${generate ? "bg-sheet text-ink shadow-sm" : "text-ink-3 hover:text-ink"}`}>
             <Sparkles size={14} /> Written answer
@@ -218,7 +220,7 @@ function AskBox({ value, onChange, onSubmit, busy, onStop, filters, setFilters, 
             className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 ${!generate ? "bg-sheet text-ink shadow-sm" : "text-ink-3 hover:text-ink"}`}>
             <Quote size={14} /> Quotes only
           </button>
-        </div>
+        </div> : <span className="inline-flex items-center gap-1.5 px-1 text-[13px] text-ink-3"><Quote size={14} /> Answers quote the circulars word for word</span>}
         <div className="ml-auto">
           {busy ? (
             <button type="button" onClick={onStop} className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-paper" aria-label="Stop"><Square size={13} fill="currentColor" /></button>
@@ -367,7 +369,7 @@ function Verification({ done, text, sources }: { done: AskDone; text: string; so
           <li className="pt-1 text-[12.5px] text-ink-3">The percentage is the share of the sentence’s key words and numbers that appear in the cited passage.</li>
         </ul>
       )}
-      {done.mode === "extractive" && done.fallback_reason && (
+      {done.mode === "extractive" && done.fallback_reason && done.fallback_reason !== "no model configured" && (
         <p className="mt-2 text-[12.5px] text-ink-3">The writing model was unavailable, so these are direct quotes.</p>
       )}
     </div>

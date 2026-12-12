@@ -14,7 +14,8 @@
     "build": "tsc -p web/tsconfig.json --noEmit && vite build --config web/vite.config.ts",
     "preview": "vite preview --config web/vite.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:vercel": "npm run build && node deploy/vercel/build.mjs"
   },
   "devDependencies": {
     "@netlify/functions": "^7.0.0",
@@ -24,6 +25,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
     "jsdom": "^31.2.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",

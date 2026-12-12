@@ -63,6 +63,8 @@ export interface Stats {
   by_source: Record<string, number>;
   departments: Record<string, number>;
   months: Record<string, number>;
+  /** Whether a language model is configured on the server (otherwise answers are quotes). */
+  generation?: boolean;
 }
 
 export interface DocFull extends Omit<DocMeta, "chunks"> {
