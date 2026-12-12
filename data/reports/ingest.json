@@ -1,14 +1,14 @@
 {
-  "finished_at": "2026-12-11T21:30:35Z",
-  "seconds": 193.5,
+  "finished_at": "2026-12-12T08:56:23Z",
+  "seconds": 236.6,
   "fetched_this_run": {
     "RBI:notification": 419,
     "rbi:md_listed": 45,
     "RBI:master_direction": 45
   },
   "http": {
-    "requests": 10,
-    "cache_hits": 420,
+    "requests": 39,
+    "cache_hits": 391,
     "errors": 2
   },
   "errors": [
@@ -16,12 +16,12 @@
     "sebi master_circulars: giving up on https://www.sebi.gov.in/sebiweb/ajax/home/getnewslistinfo.jsp"
   ],
   "corpus": {
-    "documents": 464,
+    "documents": 493,
     "by_source": {
-      "RBI:notification": 419,
+      "RBI:notification": 448,
       "RBI:master_direction": 45
     },
-    "characters": 9021747,
+    "characters": 9299752,
     "newest": "2026-12-10",
     "oldest": "2025-11-28"
   }

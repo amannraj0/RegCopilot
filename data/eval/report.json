@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-11T21:30:45Z",
+  "generated_at": "2026-12-12T08:56:32Z",
   "index": {
     "version": 1,
-    "built_at": "2026-12-11T21:30:43Z",
-    "documents": 451,
-    "chunks": 9164,
+    "built_at": "2026-12-12T08:56:30Z",
+    "documents": 480,
+    "chunks": 9495,
     "dim": 256,
     "model": "minishlab/potion-base-8M",
-    "corpus_sha256": "60480d8eeab0a78faa6a3c082409f04ffbba4c5143d79af436a9b621cf779b01",
+    "corpus_sha256": "cc2597947ce08a0b697d0f142298d4c6488f04d469de2535200023e02a8397ff",
     "by_source": {
       "RBI:master_direction": 45,
-      "RBI:notification": 406
+      "RBI:notification": 435
     },
     "newest": "2026-12-10",
     "oldest": "2025-11-28",
-    "seconds": 7.2
+    "seconds": 6.9
   },
   "summary": {
     "bm25": {
-      "recall@1": 0.75,
+      "recall@1": 0.771,
       "recall@5": 1.0,
       "recall@10": 1.0,
-      "mrr@10": 0.866,
-      "ndcg@10": 0.898,
-      "p50_ms": 0.71,
-      "p95_ms": 0.9
+      "mrr@10": 0.877,
+      "ndcg@10": 0.906,
+      "p50_ms": 0.59,
+      "p95_ms": 0.84
     },
     "dense": {
       "recall@1": 0.625,
@@ -32,8 +32,8 @@
       "recall@10": 0.979,
       "mrr@10": 0.756,
       "ndcg@10": 0.803,
-      "p50_ms": 1.23,
-      "p95_ms": 1.35
+      "p50_ms": 1.07,
+      "p95_ms": 1.18
     },
     "hybrid_no_mmr": {
       "recall@1": 0.729,
@@ -41,8 +41,8 @@
       "recall@10": 1.0,
       "mrr@10": 0.84,
       "ndcg@10": 0.873,
-      "p50_ms": 1.87,
-      "p95_ms": 2.11
+      "p50_ms": 1.78,
+      "p95_ms": 2.02
     },
     "hybrid": {
       "recall@1": 0.729,
@@ -50,8 +50,8 @@
       "recall@10": 1.0,
       "mrr@10": 0.84,
       "ndcg@10": 0.873,
-      "p50_ms": 3.63,
-      "p95_ms": 4.31
+      "p50_ms": 3.77,
+      "p95_ms": 4.44
     },
     "abstention": {
       "answered_when_answerable": 1.0,
@@ -319,7 +319,7 @@
         "rbi-md-13166",
         "rbi-md-13141",
         "rbi-md-13156",
-        "rbi-n-13779"
+        "rbi-n-13346"
       ],
       "recall@1": 0.0,
       "recall@5": 1.0,
@@ -451,8 +451,8 @@
         "rbi-md-13158",
         "rbi-md-13148",
         "rbi-n-13762",
-        "rbi-md-13639",
-        "rbi-md-13645"
+        "rbi-n-13365",
+        "rbi-md-13639"
       ],
       "recall@1": 1.0,
       "recall@5": 1.0,
@@ -488,6 +488,7 @@
       "top": [
         "rbi-md-13156",
         "rbi-md-13399",
+        "rbi-n-13355",
         "rbi-n-13552",
         "rbi-md-13139"
       ],
@@ -600,7 +601,7 @@
         "rbi-md-13140",
         "rbi-md-13157",
         "rbi-md-13137",
-        "rbi-md-13156"
+        "rbi-md-13151"
       ],
       "recall@1": 1.0,
       "recall@5": 1.0,
@@ -787,10 +788,10 @@
       ],
       "top": [
         "rbi-n-13662",
+        "rbi-n-13361",
         "rbi-n-13610",
-        "rbi-md-13642",
-        "rbi-n-13624",
-        "rbi-n-13633"
+        "rbi-n-13360",
+        "rbi-n-13362"
       ],
       "recall@1": 1.0,
       "recall@5": 1.0,
