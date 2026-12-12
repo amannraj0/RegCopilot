@@ -9,7 +9,7 @@
 [![CodeQL](https://github.com/amannraj0/RegCopilot/actions/workflows/codeql.yml/badge.svg)](https://github.com/amannraj0/RegCopilot/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Live demo → regcopilot-srz3.netlify.app](https://regcopilot-srz3.netlify.app)** · [How it works](https://regcopilot-srz3.netlify.app/how-it-works) · [Retrieval quality](https://regcopilot-srz3.netlify.app/quality)
+**[Live demo → reg-copilot-eta.vercel.app](https://reg-copilot-eta.vercel.app)** · [How it works](https://reg-copilot-eta.vercel.app/how-it-works) · [Retrieval quality](https://reg-copilot-eta.vercel.app/quality)
 
 <img src="docs/screenshots/demo.gif" alt="Asking a question: the answer appears with numbered citations, and hovering a citation highlights the exact sentence in the source circular" width="900">
 
@@ -138,7 +138,8 @@ Set `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` for written answers locally; without
 
 ### Deploy
 
-* **Netlify** (primary): import the repo; `netlify.toml` configures the build, the function and the bundled index. Netlify AI Gateway supplies model keys, so written answers work with no setup.
+* **Live demo** runs on Vercel at [reg-copilot-eta.vercel.app](https://reg-copilot-eta.vercel.app) (quote-only answers). The Netlify project is set up too and goes live once its team credits reset.
+* **Netlify**: import the repo; `netlify.toml` configures the build, the function and the bundled index. Netlify AI Gateway supplies model keys, so written answers work with no setup.
 * **Vercel**: import the repo; `vercel.json` runs `npm run build:vercel`, which writes a [Build Output API](https://vercel.com/docs/build-output-api/v3) bundle (static app + one streaming Node function with the index, via [`deploy/vercel`](deploy/vercel)). Add `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the project settings for written answers; without one the app answers with verbatim quotes and says so.
 
 Tests: `npm test` (TypeScript engine and parity) and `cd pipeline && pytest` (pipeline, retrieval and property tests).
