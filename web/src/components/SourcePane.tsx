@@ -20,7 +20,7 @@ export function SourcePane({ sources, active, setActive, answer }: {
       <header className="border-b border-rule px-6 pt-5 pb-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-[13px]">
-            <span className="num grid h-6 min-w-6 place-items-center rounded-md bg-accent px-1.5 text-[12px] font-bold text-accent-ink">{s.n}</span>
+            <span className="num grid h-6 min-w-6 place-items-center rounded-md bg-gradient-brand px-1.5 text-[12px] font-bold text-white">{s.n}</span>
             <RegBadge r={s.regulator} />
             <span className="text-ink-3">{KIND_LABEL[s.kind]}</span>
             <span className="text-ink-3" aria-hidden>·</span>
@@ -34,7 +34,7 @@ export function SourcePane({ sources, active, setActive, answer }: {
               onClick={() => setActive(active + 1)} aria-label="Next source"><ChevronRight size={16} /></button>
           </div>
         </div>
-        <h2 className="mt-3 text-[17px] leading-snug font-semibold text-balance text-ink">{s.title}</h2>
+        <h2 className="mt-3 font-display text-[19px] leading-snug font-bold tracking-[-0.015em] text-balance text-ink">{s.title}</h2>
         {s.number && <p className="num mt-1 text-[12.5px] break-all text-ink-3">{s.number}</p>}
       </header>
       <div className="scroll-thin flex-1 overflow-y-auto px-6 py-5">

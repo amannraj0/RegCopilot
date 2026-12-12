@@ -1,8 +1,11 @@
 import { Search } from "lucide-react";
+import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { RegBadge } from "../components/Badges";
+import { rise, stagger } from "../components/motion";
+import { PageHeader } from "../components/PageHeader";
 import { type DocMeta, type Kind, type Regulator, api } from "../lib/api";
 import { KIND_LABEL, fmtDate, fmtInt } from "../lib/format";
 
@@ -54,12 +57,10 @@ export default function Library() {
   );
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6">
-      <h1 className="text-[32px] font-bold tracking-[-0.025em] text-ink">Library</h1>
-      <p className="mt-2 max-w-[40rem] text-[15.5px] text-ink-2">
-        Every document the assistant can cite, newest first. The library refreshes each Monday from rbi.org.in and sebi.gov.in.
-      </p>
-      <div className="sticky top-14 z-20 -mx-4 mt-6 flex flex-wrap items-center gap-3 bg-paper/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+    <div>
+      <PageHeader title="The library" lead={<>Every document the assistant can cite, newest first. A robot re-reads the regulator’s website every Monday and adds anything new.</>} />
+    <div className="mx-auto max-w-[1180px] px-5 pb-10">
+      <div className="glass sticky top-[5.25rem] z-20 flex flex-wrap items-center gap-3 rounded-2xl border border-rule px-4 py-3 shadow-sheet">
         <label className="relative min-w-[240px] flex-1">
           <span className="sr-only">Filter by title, number or department</span>
           <Search size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-3" />
@@ -85,11 +86,11 @@ export default function Library() {
       <div className="mt-4 space-y-8">
         {groups.map((g) => (
           <section key={g.key} aria-labelledby={`m-${g.key}`}>
-            <h2 id={`m-${g.key}`} className="mb-2 text-[13.5px] font-semibold text-ink-2">{g.label}</h2>
-            <ul className="divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-sheet">
+            <h2 id={`m-${g.key}`} className="mb-2 font-display text-[15px] font-bold text-ink">{g.label}</h2>
+            <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} className="divide-y divide-rule overflow-hidden rounded-2xl border border-rule bg-sheet">
               {g.docs.map((d) => (
-                <li key={d.id}>
-                  <Link to={`/library/${d.id}`} className="grid gap-x-4 gap-y-1 px-4 py-3 hover:bg-sunk sm:grid-cols-[5.5rem_1fr_auto]">
+                <motion.li key={d.id} variants={rise}>
+                  <Link to={`/library/${d.id}`} className="grid gap-x-4 gap-y-1 px-5 py-3.5 transition-colors hover:bg-sunk sm:grid-cols-[5.5rem_1fr_auto]">
                     <time className="num pt-0.5 text-[13px] text-ink-3">{fmtDate(d.date)}</time>
                     <span className="min-w-0">
                       <span className="block text-[14.5px] leading-snug font-medium text-ink">{d.title}</span>
@@ -99,9 +100,9 @@ export default function Library() {
                     </span>
                     <span className="hidden sm:block"><RegBadge r={d.regulator} /></span>
                   </Link>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           </section>
         ))}
       </div>
@@ -112,6 +113,7 @@ export default function Library() {
           </button>
         </div>
       )}
+    </div>
     </div>
   );
 }

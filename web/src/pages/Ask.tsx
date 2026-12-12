@@ -1,15 +1,17 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUp, Check, CircleAlert, Clipboard, History, Quote, RotateCcw, ShieldCheck, Sparkles, Square, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { AnimatePresence, motion } from "motion/react";
+import { BadgeCheck, Check, CircleAlert, Clipboard, RotateCcw, ShieldCheck, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
 
 import { AnswerText } from "../components/AnswerText";
+import { AskBox } from "../components/AskBox";
 import { RegBadge } from "../components/Badges";
-import { ActiveFilters, FilterButton } from "../components/Filters";
+import { EASE, rise, stagger } from "../components/motion";
 import { SourcePane } from "../components/SourcePane";
-import { type AskDone, type DocMeta, type Filters, type Source, api, ask, sourceNames, useStats } from "../lib/api";
-import { EXAMPLES } from "../lib/examples";
-import { KIND_LABEL, fmtDate, fmtInt, store } from "../lib/format";
+import { type AskDone, type Filters, type Source, api, ask, useStats } from "../lib/api";
+import { fmtDate, fmtInt, store } from "../lib/format";
+import Home from "./Home";
 
 type Phase = "idle" | "retrieving" | "writing" | "done" | "error";
 
@@ -85,7 +87,6 @@ export default function AskPage() {
       setError((e as Error).message || "Something went wrong.");
       setPhase("error");
     }
-    // filters and generate are read at call time on purpose
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, generate]);
 
@@ -125,202 +126,114 @@ export default function AskPage() {
 
   const sources = result.sources;
   return (
-    <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
+    <div className="relative mx-auto max-w-[1320px] px-4 sm:px-5">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
         <section className="min-w-0 py-6" aria-live="polite" aria-busy={phase === "retrieving" || phase === "writing"}>
           {box}
-          <h1 className="mt-8 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-balance text-ink sm:text-[27px]">{result.question}</h1>
-          <StatusLine phase={phase} result={result} />
-          <div className="mt-5 min-h-[6rem]">
+          <motion.h1 key={result.question} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}
+            className="mt-9 font-display text-[26px] leading-[1.15] font-bold tracking-[-0.025em] text-balance text-ink sm:text-[30px]">
+            {result.question}
+          </motion.h1>
+          <Progress phase={phase} result={result} />
+          <div className="mt-6 min-h-[6rem]">
             {phase === "retrieving" && <Skeleton />}
             {phase === "error" && (
-              <div className="flex items-start gap-3 rounded-xl border border-warn/30 bg-warn-soft p-4 text-[14.5px] text-ink">
+              <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+                className="flex items-start gap-3 rounded-2xl border border-warn/30 bg-warn-soft p-4 text-[14.5px] text-ink">
                 <CircleAlert size={18} className="mt-0.5 shrink-0 text-warn" />
                 <div>
                   <p className="font-semibold">The question didn’t go through.</p>
                   <p className="mt-0.5 text-ink-2">{error}</p>
                   <button type="button" onClick={() => run(result.question)} className="mt-2 inline-flex items-center gap-1.5 font-semibold text-accent"><RotateCcw size={14} /> Try again</button>
                 </div>
-              </div>
+              </motion.div>
             )}
             {(result.text || phase === "writing") && (
-              <AnswerText text={result.text} active={active} onSelect={select} sources={sources.length} streaming={phase === "writing"} />
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }}
+                className={`rounded-3xl border p-5 sm:p-6 ${result.done?.mode === "abstain" ? "border-warn/30 bg-warn-soft/50" : "border-rule bg-sheet shadow-sheet"}`}>
+                <AnswerText text={result.text} active={active} onSelect={select} sources={sources.length} streaming={phase === "writing"} />
+                {result.done && <Verification done={result.done} text={result.text} sources={sources} />}
+              </motion.div>
             )}
           </div>
-          {result.done && <Verification done={result.done} text={result.text} sources={sources} />}
-          {sources.length > 0 && (
-            <SourceList sources={sources} active={active} onSelect={select} />
-          )}
+          {sources.length > 0 && <SourceList sources={sources} active={active} onSelect={select} />}
         </section>
         {wide && sources.length > 0 && (
-          <aside className="sticky top-[4.5rem] my-6 h-[calc(100dvh-6rem)] overflow-hidden rounded-2xl border border-rule bg-sheet shadow-sheet">
-            <SourcePane sources={sources} active={active} setActive={setActive} answer={result.text} />
-          </aside>
+          <motion.aside initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55, ease: EASE }}
+            className="sticky top-[5.5rem] my-6 h-[calc(100dvh-7rem)] overflow-hidden rounded-3xl border border-rule bg-sheet shadow-glow">
+            <AnimatePresence mode="wait">
+              <motion.div key={active} className="h-full" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.22 }}>
+                <SourcePane sources={sources} active={active} setActive={setActive} answer={result.text} />
+              </motion.div>
+            </AnimatePresence>
+          </motion.aside>
         )}
       </div>
       {!wide && (
         <Dialog.Root open={sheet} onOpenChange={setSheet}>
-          <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/30" />
-            <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 h-[85dvh] overflow-hidden rounded-t-2xl border-t border-rule bg-sheet shadow-sheet">
-              <Dialog.Title className="sr-only">Source {active}</Dialog.Title>
-              <Dialog.Close className="absolute top-3 right-3 z-10 rounded-full bg-sunk p-1.5 text-ink-2" aria-label="Close source"><X size={16} /></Dialog.Close>
-              <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-rule-strong" aria-hidden />
-              <div className="h-[calc(100%-12px)]">
-                <SourcePane sources={sources} active={active} setActive={setActive} answer={result.text} />
-              </div>
-            </Dialog.Content>
-          </Dialog.Portal>
+          <AnimatePresence>
+            {sheet && (
+              <Dialog.Portal forceMount>
+                <Dialog.Overlay asChild forceMount>
+                  <motion.div className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+                </Dialog.Overlay>
+                <Dialog.Content asChild forceMount>
+                  <motion.div className="fixed inset-x-0 bottom-0 z-50 h-[86dvh] overflow-hidden rounded-t-3xl border-t border-rule bg-sheet shadow-sheet"
+                    initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 320, damping: 34 }}>
+                    <Dialog.Title className="sr-only">Source {active}</Dialog.Title>
+                    <Dialog.Close className="absolute top-3 right-3 z-10 rounded-full bg-sunk p-1.5 text-ink-2" aria-label="Close source"><X size={16} /></Dialog.Close>
+                    <div className="mx-auto mt-2 h-1.5 w-11 rounded-full bg-rule-strong" aria-hidden />
+                    <div className="h-[calc(100%-14px)]">
+                      <SourcePane sources={sources} active={active} setActive={setActive} answer={result.text} />
+                    </div>
+                  </motion.div>
+                </Dialog.Content>
+              </Dialog.Portal>
+            )}
+          </AnimatePresence>
         </Dialog.Root>
       )}
     </div>
   );
 }
 
-function AskBox({ value, onChange, onSubmit, busy, onStop, filters, setFilters, generate, setGenerate, onlyTitle, large }: {
-  value: string; onChange: (v: string) => void; onSubmit: () => void; busy: boolean; onStop: () => void;
-  filters: Filters; setFilters: (f: Filters) => void; generate: boolean; setGenerate: (g: boolean) => void; onlyTitle: string; large: boolean;
-}) {
-  const ref = useRef<HTMLTextAreaElement>(null);
+/** Live steps: what the system is doing right now, then a summary once it's done. */
+function Progress({ phase, result }: { phase: Phase; result: Result }) {
   const stats = useStats();
-  const names = sourceNames(stats);
-  const canWrite = stats?.generation !== false;
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 220)}px`;
-  }, [value]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "/" && document.activeElement?.tagName !== "TEXTAREA" && document.activeElement?.tagName !== "INPUT") {
-        e.preventDefault();
-        ref.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  const d = result.done;
+  const steps = [
+    { key: "search", label: phase === "retrieving" ? `Searching ${stats ? fmtInt(stats.chunks) : ""} passages` : `Found ${result.sources.length} passages in ${result.retrievalMs} ms` },
+    { key: "write", label: d ? (d.mode === "generative" ? `Written by ${d.model}` : d.mode === "extractive" ? "Quoted from the sources" : "No answer in the library") : "Writing the answer" },
+    { key: "check", label: d ? (d.mode === "abstain" ? "Declined rather than guess" : "Citations checked") : "Checking citations" },
+  ];
+  const state = (i: number) => {
+    if (phase === "error") return "idle";
+    if (i === 0) return phase === "retrieving" ? "active" : "done";
+    if (i === 1) return phase === "retrieving" ? "idle" : phase === "writing" ? "active" : "done";
+    return d ? "done" : "idle";
+  };
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSubmit(); }}
-      className="rounded-2xl border border-rule-strong bg-sheet shadow-sheet transition-colors focus-within:border-accent">
-      <label htmlFor="question" className="sr-only">Your question</label>
-      <textarea id="question" ref={ref} rows={1} value={value} onChange={(e) => onChange(e.target.value)} autoFocus={large} maxLength={500}
-        onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); onSubmit(); } }}
-        placeholder={`Ask about any ${names} circular or direction…`}
-        className={`block w-full resize-none bg-transparent focus-visible:outline-none px-4 pt-4 text-ink outline-none placeholder:text-ink-3 ${large ? "min-h-[84px] text-[18px] leading-relaxed" : "text-[16px] leading-normal"}`} />
-      <div className="flex flex-wrap items-center gap-2 px-2.5 pt-1 pb-2.5">
-        <FilterButton value={filters} onChange={setFilters} />
-        {canWrite ? <div className="inline-flex rounded-lg bg-sunk p-0.5 text-[13px] font-medium" role="radiogroup" aria-label="Answer style">
-          <button type="button" role="radio" aria-checked={generate} onClick={() => setGenerate(true)}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 ${generate ? "bg-sheet text-ink shadow-sm" : "text-ink-3 hover:text-ink"}`}>
-            <Sparkles size={14} /> Written answer
-          </button>
-          <button type="button" role="radio" aria-checked={!generate} onClick={() => setGenerate(false)}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 ${!generate ? "bg-sheet text-ink shadow-sm" : "text-ink-3 hover:text-ink"}`}>
-            <Quote size={14} /> Quotes only
-          </button>
-        </div> : <span className="inline-flex items-center gap-1.5 px-1 text-[13px] text-ink-3"><Quote size={14} /> Answers quote the circulars word for word</span>}
-        <div className="ml-auto">
-          {busy ? (
-            <button type="button" onClick={onStop} className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-paper" aria-label="Stop"><Square size={13} fill="currentColor" /></button>
-          ) : (
-            <button type="submit" disabled={value.trim().length < 3} aria-label="Ask"
-              className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-ink transition-opacity disabled:opacity-35"><ArrowUp size={18} strokeWidth={2.5} /></button>
-          )}
-        </div>
-      </div>
-      <div className="px-3 pb-2.5 empty:hidden"><ActiveFilters value={filters} onChange={setFilters} docTitle={onlyTitle} /></div>
-    </form>
-  );
-}
-
-function Home({ box, onPick }: { box: React.ReactNode; onPick: (q: string) => void }) {
-  const stats = useStats();
-  const [latest, setLatest] = useState<DocMeta[]>([]);
-  const history = useMemo(() => store.get<string[]>("rc-history", []), []);
-  useEffect(() => {
-    const ac = new AbortController();
-    api.documents({ limit: 6 }, ac.signal).then((r) => setLatest(r.items)).catch(() => {});
-    return () => ac.abort();
-  }, []);
-  return (
-    <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
-      <div className="mx-auto max-w-[760px] pt-[9vh] pb-16">
-        <h1 className="text-[40px] leading-[1.05] font-bold tracking-[-0.03em] text-ink sm:text-[56px]">Ask the circulars.</h1>
-        <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-ink-2">
-          {stats ? <><span className="num font-semibold text-ink">{fmtInt(stats.documents)}</span> {sourceNames(stats)} circulars and directions, searched in full. </> : "Regulatory circulars, searched in full. "}
-          Every answer points to the paragraph it came from, and every citation is checked against that paragraph.
-        </p>
-        <div className="mt-8">{box}</div>
-        <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div>
-            <h2 className="mb-2 text-[13.5px] font-semibold text-ink">Try one of these</h2>
-            <ul className="space-y-0.5">
-              {EXAMPLES.map((e) => (
-                <li key={e}>
-                  <button type="button" onClick={() => onPick(e)} className="w-full rounded-lg px-2 py-1.5 -mx-2 text-left text-[14.5px] leading-snug text-ink-2 hover:bg-sunk hover:text-ink">{e}</button>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {history.length > 0 && (
-            <div>
-              <h2 className="mb-2 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink"><History size={14} /> Your recent questions</h2>
-              <ul className="space-y-0.5">
-                {history.slice(0, 5).map((e) => (
-                  <li key={e}>
-                    <button type="button" onClick={() => onPick(e)} className="w-full truncate rounded-lg px-2 py-1.5 -mx-2 text-left text-[14.5px] text-ink-2 hover:bg-sunk hover:text-ink">{e}</button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </div>
-      {latest.length > 0 && (
-        <section className="mx-auto max-w-[1100px] border-t border-rule pt-8 pb-20">
-          <div className="mb-4 flex items-baseline justify-between">
-            <h2 className="text-[17px] font-semibold text-ink">Latest in the library</h2>
-            <Link to="/library" className="text-[14px] font-medium text-accent hover:underline">All {stats ? fmtInt(stats.documents) : ""} documents</Link>
-          </div>
-          <ul className="grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
-            {latest.map((d) => (
-              <li key={d.id} className="bg-sheet">
-                <Link to={`/library/${d.id}`} className="block h-full p-4 hover:bg-sunk">
-                  <div className="flex items-center gap-2 text-[12.5px]">
-                    <RegBadge r={d.regulator} />
-                    <span className="text-ink-3">{KIND_LABEL[d.kind]}</span>
-                    <time className="num ml-auto text-ink-3">{fmtDate(d.date)}</time>
-                  </div>
-                  <p className="mt-2 line-clamp-3 text-[14.5px] leading-snug font-medium text-ink">{d.title}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+    <div className="mt-4 flex flex-wrap items-center gap-2 text-[12.5px]">
+      {steps.map((s, i) => {
+        const st = state(i);
+        return (
+          <motion.span key={s.key} layout initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium transition-colors ${
+              st === "done" ? "bg-ok-soft text-ok" : st === "active" ? "bg-accent-soft text-accent" : "bg-sunk text-ink-3"}`}>
+            {st === "done" ? <BadgeCheck size={13} /> : <span className={`h-1.5 w-1.5 rounded-full ${st === "active" ? "animate-pulse bg-accent" : "bg-ink-3/40"}`} />}
+            <span className="num">{s.label}</span>
+          </motion.span>
+        );
+      })}
+      {d && <span className="num ml-1 text-ink-3">{(d.ms / 1000).toFixed(1)} s{d.cached ? " · cached" : ""}</span>}
     </div>
   );
 }
 
-function StatusLine({ phase, result }: { phase: Phase; result: Result }) {
-  const d = result.done;
-  let text = "Searching the circulars…";
-  if (phase === "writing") text = `Found ${result.sources.length} passages in ${result.retrievalMs} ms · writing the answer…`;
-  if (d) {
-    const how = d.mode === "generative" ? `written by ${d.model}` : d.mode === "extractive" ? "quoted from the sources" : "no answer in the sources";
-    text = `${result.sources.length} passages · ${how} · ${(d.ms / 1000).toFixed(1)} s${d.cached ? " · cached" : ""}`;
-  }
-  return <p className="num mt-2 text-[13px] text-ink-3">{text}</p>;
-}
-
 function Skeleton() {
   return (
-    <div className="space-y-2.5" aria-hidden>
-      {[92, 100, 84, 96, 60].map((w, i) => (
-        <div key={i} className="h-3.5 animate-pulse rounded bg-sunk" style={{ width: `${w}%`, animationDelay: `${i * 90}ms` }} />
-      ))}
+    <div className="space-y-3 rounded-3xl border border-rule bg-sheet p-6" aria-hidden>
+      {[92, 100, 84, 96, 60].map((w, i) => <div key={i} className="shimmer h-3.5 rounded-full" style={{ width: `${w}%` }} />)}
     </div>
   );
 }
@@ -342,7 +255,7 @@ function Verification({ done, text, sources }: { done: AskDone; text: string; so
     return <p className="mt-4 text-[14px] text-ink-2">The closest passages are listed below in case they help.</p>;
   }
   return (
-    <div className="mt-6">
+    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-5 border-t border-rule pt-4">
       <div className="flex flex-wrap items-center gap-2">
         {cited.length > 0 && (weak.length === 0 ? (
           <span className="inline-flex items-center gap-1.5 rounded-lg bg-ok-soft px-2.5 py-1 text-[13px] font-semibold text-ok">
@@ -355,40 +268,45 @@ function Verification({ done, text, sources }: { done: AskDone; text: string; so
           </button>
         ))}
         <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[13px] font-medium text-ink-2 hover:bg-sunk hover:text-ink">
-          {copied ? <Check size={14} /> : <Clipboard size={14} />} {copied ? "Copied" : "Copy with sources"}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span key={copied ? "y" : "n"} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
+              {copied ? <Check size={14} /> : <Clipboard size={14} />}
+            </motion.span>
+          </AnimatePresence>
+          {copied ? "Copied" : "Copy with sources"}
         </button>
       </div>
-      {open && weak.length > 0 && (
-        <ul className="mt-3 space-y-2 rounded-xl border border-rule bg-sheet p-3 text-[13.5px]">
-          {weak.map((w) => (
-            <li key={w.sentence} className="flex gap-3">
-              <span className="num shrink-0 font-semibold text-warn">{Math.round((w.support ?? 0) * 100)}%</span>
-              <span className="text-ink-2">{w.sentence}</span>
-            </li>
-          ))}
-          <li className="pt-1 text-[12.5px] text-ink-3">The percentage is the share of the sentence’s key words and numbers that appear in the cited passage.</li>
-        </ul>
-      )}
-      {done.mode === "extractive" && done.fallback_reason && done.fallback_reason !== "no model configured" && (
-        <p className="mt-2 text-[12.5px] text-ink-3">The writing model was unavailable, so these are direct quotes.</p>
-      )}
-    </div>
+      <AnimatePresence>
+        {open && weak.length > 0 && (
+          <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+            className="mt-3 space-y-2 overflow-hidden rounded-xl border border-rule bg-sunk/60 p-3 text-[13.5px]">
+            {weak.map((w) => (
+              <li key={w.sentence} className="flex gap-3">
+                <span className="num shrink-0 font-semibold text-warn">{Math.round((w.support ?? 0) * 100)}%</span>
+                <span className="text-ink-2">{w.sentence}</span>
+              </li>
+            ))}
+            <li className="pt-1 text-[12.5px] text-ink-3">The percentage is the share of the sentence’s key words and numbers that appear in the cited passage.</li>
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }
 
 function SourceList({ sources, active, onSelect }: { sources: Source[]; active: number; onSelect: (n: number) => void }) {
   return (
     <section className="mt-10 pb-10">
-      <h2 className="mb-3 text-[15px] font-semibold text-ink">Sources</h2>
-      <ol className="space-y-1.5">
+      <h2 className="mb-3 font-display text-[18px] font-bold tracking-[-0.015em] text-ink">Sources</h2>
+      <motion.ol variants={stagger} initial="hidden" animate="show" className="space-y-2">
         {sources.map((s) => (
-          <li key={s.n}>
+          <motion.li key={`${s.chunk}-${s.n}`} variants={rise}>
             <button type="button" onClick={() => onSelect(s.n)} aria-current={active === s.n}
-              className={`flex w-full gap-3 rounded-xl border p-3 text-left transition-colors ${active === s.n ? "border-accent bg-accent-soft/60" : "border-rule bg-sheet hover:border-rule-strong"}`}>
-              <span className={`num grid h-6 min-w-6 shrink-0 place-items-center rounded-md px-1.5 text-[12px] font-bold ${active === s.n ? "bg-accent text-accent-ink" : "bg-sunk text-ink-2"}`}>{s.n}</span>
+              className={`group relative flex w-full gap-3 rounded-2xl border p-3.5 text-left transition-all ${active === s.n ? "border-accent/60 bg-accent-soft/50 shadow-glow" : "border-rule bg-sheet hover:-translate-y-0.5 hover:border-rule-strong"}`}>
+              <span className={`num grid h-7 min-w-7 shrink-0 place-items-center rounded-lg px-1.5 text-[12px] font-bold transition-colors ${active === s.n ? "bg-gradient-brand text-white" : "bg-sunk text-ink-2"}`}>{s.n}</span>
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-2 text-[14.5px] leading-snug font-medium text-ink">{s.title}</span>
-                <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-ink-3">
+                <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-ink-3">
                   <RegBadge r={s.regulator} />
                   <time className="num">{fmtDate(s.date)}</time>
                   {s.path && <span className="truncate">· {s.path.split(" › ").slice(-1)[0]}</span>}
@@ -396,9 +314,9 @@ function SourceList({ sources, active, onSelect }: { sources: Source[]; active: 
                 </span>
               </span>
             </button>
-          </li>
+          </motion.li>
         ))}
-      </ol>
+      </motion.ol>
     </section>
   );
 }

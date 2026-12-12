@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useRef } from "react";
 
-import { type Stats, api } from "../lib/api";
+import { EASE, Reveal } from "../components/motion";
+import { PageHeader } from "../components/PageHeader";
+
+import { useStats } from "../lib/api";
 import { fmtDate, fmtInt } from "../lib/format";
 
 const STEPS = [
@@ -42,51 +46,56 @@ const STEPS = [
 ];
 
 export default function HowItWorks() {
-  const [stats, setStats] = useState<Stats | null>(null);
-  useEffect(() => { api.stats().then(setStats).catch(() => {}); }, []);
+  const stats = useStats();
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
   return (
-    <div className="mx-auto max-w-[1000px] px-4 py-10 sm:px-6">
-      <h1 className="text-[32px] font-bold tracking-[-0.025em] text-ink">How it works</h1>
-      <p className="mt-2 max-w-[42rem] text-[15.5px] leading-relaxed text-ink-2">
-        RegCopilot is retrieval-augmented generation built for one job: answering compliance questions from the regulator’s own words,
-        and showing exactly which words. Here is the path from a circular on rbi.org.in to a cited sentence on your screen.
-      </p>
-      {stats && (
-        <p className="num mt-4 text-[14px] text-ink-2">
-          Current index: <b className="text-ink">{fmtInt(stats.documents)}</b> documents, <b className="text-ink">{fmtInt(stats.chunks)}</b> passages, issued between {fmtDate(stats.oldest)} and {fmtDate(stats.newest)}. Built {fmtDate(stats.built_at.slice(0, 10))}.
-        </p>
-      )}
-      <ol className="relative mt-10 space-y-0">
-        {STEPS.map((s, i) => (
-          <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-x-5 sm:grid-cols-[2.5rem_11rem_1fr]">
-            <div className="flex flex-col items-center">
-              <span className="num grid h-9 w-9 place-items-center rounded-full border border-rule-strong bg-sheet text-[14px] font-bold text-ink">{i + 1}</span>
-              {i < STEPS.length - 1 && <span className="w-px flex-1 bg-rule-strong" aria-hidden />}
-            </div>
-            <div className="pt-1.5 pb-2 sm:pb-10">
-              <h2 className="text-[17px] font-semibold text-ink">{s.title}</h2>
-              <p className="text-[12.5px] text-ink-3">{s.where}</p>
-            </div>
-            <p className="col-start-2 pb-10 text-[15px] leading-relaxed text-ink-2 sm:col-start-3 sm:pt-1.5">{s.body}</p>
-          </li>
-        ))}
-      </ol>
-      <section className="mt-6 grid gap-4 rounded-2xl border border-rule bg-sheet p-6 sm:grid-cols-2">
-        <div>
-          <h2 className="text-[16px] font-semibold text-ink">Why not just ask a chatbot?</h2>
-          <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">
-            General chatbots answer from memory, which is months out of date and can’t point to a paragraph. Regulation changes weekly,
-            and a compliance answer is only useful if you can show where it came from.
+    <div>
+      <PageHeader title="How it works" lead={<>RegCopilot is retrieval-augmented generation built for one job: answering compliance questions from the regulator’s own words,
+        and showing exactly which words. Here is the path from a circular on rbi.org.in to a cited sentence on your screen.</>}>
+        {stats && (
+          <p className="num mt-5 text-[14px] text-ink-2">
+            Current index: <b className="text-ink">{fmtInt(stats.documents)}</b> documents, <b className="text-ink">{fmtInt(stats.chunks)}</b> passages, issued between {fmtDate(stats.oldest)} and {fmtDate(stats.newest)}. Built {fmtDate(stats.built_at.slice(0, 10))}.
           </p>
-        </div>
-        <div>
-          <h2 className="text-[16px] font-semibold text-ink">What it won’t do</h2>
-          <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">
-            It doesn’t give legal advice, it only knows the documents in the library, and a missing circular means a missing answer.
-            Always read the original before acting on anything.
-          </p>
-        </div>
-      </section>
+        )}
+      </PageHeader>
+      <div className="mx-auto max-w-[1000px] px-5">
+        <ol ref={ref} className="relative mt-6">
+          <div aria-hidden className="absolute top-2 bottom-10 left-[1.15rem] w-px bg-rule-strong">
+            <motion.div className="h-full w-full origin-top bg-gradient-brand" style={{ scaleY }} />
+          </div>
+          {STEPS.map((s, i) => (
+            <motion.li key={s.title} initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, ease: EASE }} className="relative grid grid-cols-[2.5rem_1fr] gap-x-5 pb-10 sm:grid-cols-[2.5rem_12rem_1fr]">
+              <span className="num relative z-10 grid h-9 w-9 place-items-center rounded-full border border-rule-strong bg-sheet text-[14px] font-bold text-ink shadow-sheet">{i + 1}</span>
+              <div className="pt-1">
+                <h2 className="font-display text-[19px] font-bold tracking-[-0.015em] text-ink">{s.title}</h2>
+                <p className="text-[12.5px] text-ink-3">{s.where}</p>
+              </div>
+              <p className="col-start-2 mt-2 rounded-2xl border border-rule bg-sheet p-4 text-[15px] leading-relaxed text-ink-2 sm:col-start-3 sm:mt-0">{s.body}</p>
+            </motion.li>
+          ))}
+        </ol>
+        <Reveal>
+          <section className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-3xl border border-rule bg-sheet p-6">
+              <h2 className="font-display text-[18px] font-bold text-ink">Why not just ask a chatbot?</h2>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">
+                General chatbots answer from memory, which is months out of date and can’t point to a paragraph. Regulation changes weekly,
+                and a compliance answer is only useful if you can show where it came from.
+              </p>
+            </div>
+            <div className="rounded-3xl border border-rule bg-sheet p-6">
+              <h2 className="font-display text-[18px] font-bold text-ink">What it won’t do</h2>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">
+                It doesn’t give legal advice, it only knows the documents in the library, and a missing circular means a missing answer.
+                Always read the original before acting on anything.
+              </p>
+            </div>
+          </section>
+        </Reveal>
+      </div>
     </div>
   );
 }

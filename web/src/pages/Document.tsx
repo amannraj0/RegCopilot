@@ -59,12 +59,12 @@ export default function DocumentPage() {
           <span className="text-ink-3" aria-hidden>·</span>
           <time className="num text-ink-2" dateTime={doc.date}>{fmtDate(doc.date, true)}</time>
         </div>
-        <h1 className="mt-3 max-w-[46rem] text-[28px] leading-[1.15] font-bold tracking-[-0.02em] text-balance text-ink sm:text-[34px]">{doc.title}</h1>
+        <h1 className="mt-3 max-w-[46rem] font-display text-[30px] leading-[1.1] font-bold tracking-[-0.03em] text-balance text-ink sm:text-[40px]">{doc.title}</h1>
         {(doc.number || doc.ref) && (
           <p className="num mt-3 text-[13.5px] break-all text-ink-3">{[doc.number, doc.ref].filter(Boolean).join("  ·  ")}</p>
         )}
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link to={`/?doc=${doc.id}`} className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2 text-[14px] font-semibold text-accent-ink">
+          <Link to={`/?doc=${doc.id}`} className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-brand px-4 py-2.5 text-[14px] font-semibold text-white shadow-glow">
             <MessageSquareText size={16} /> Ask about this document
           </Link>
           <a href={doc.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-rule-strong bg-sheet px-3.5 py-2 text-[14px] font-semibold text-ink hover:border-ink-3">
@@ -94,7 +94,7 @@ export default function DocumentPage() {
         </div>
       </article>
       <aside className="space-y-8 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto scroll-thin">
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-rule bg-sheet p-4 text-[13.5px]">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-3xl border border-rule bg-sheet p-5 text-[13.5px]">
           <dt className="text-ink-3">Issued by</dt><dd className="text-ink">{REG_NAME[doc.regulator]}</dd>
           {doc.department && <><dt className="text-ink-3">Department</dt><dd className="text-ink">{doc.department}</dd></>}
           <dt className="text-ink-3">Length</dt><dd className="num text-ink">{fmtInt(doc.words)} words</dd>
