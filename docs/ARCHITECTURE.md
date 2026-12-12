@@ -46,7 +46,7 @@ RBI publishes each Master Direction twice under the same id (a frozen notificati
 
 **Why static embeddings?** Model2Vec distils a sentence transformer into one vector per token. A query embedding is the mean of its token vectors: no attention and no GPU, under 1 ms in plain TypeScript. `export-model` re-implements the tokenizer (BERT basic tokenizer + WordPiece) and checks that our vectors match model2vec's own output (cosine > 0.995) before it writes anything.
 
-**Why no vector database?** 9,164 × 256 int8 values fit in 2.3 MB. Exact brute-force search takes about 2 ms, which is faster than a network round trip to a hosted vector store, and is exact rather than approximate.
+**Why no vector database?** About 9,500 × 256 int8 values fit in about 2.4 MB. Exact brute-force search takes about 2 ms, which is faster than a network round trip to a hosted vector store, and is exact rather than approximate.
 
 ## 4. Retrieval (`retrieve.py` ⇄ `engine/src/search.ts`)
 
