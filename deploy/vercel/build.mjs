@@ -14,7 +14,7 @@ await build({
   bundle: true,
   platform: "node",
   format: "esm",
-  target: "node20",
+  target: "node22",
   outfile: `${fn}/index.mjs`,
   banner: { js: "import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);" },
   logLevel: "warning",
@@ -24,7 +24,7 @@ mkdirSync(`${fn}/data/eval`, { recursive: true });
 cpSync("data/eval/report.json", `${fn}/data/eval/report.json`);
 writeFileSync(`${fn}/package.json`, JSON.stringify({ type: "module" }));
 writeFileSync(`${fn}/.vc-config.json`, JSON.stringify({
-  runtime: "nodejs20.x", handler: "index.mjs", launcherType: "Nodejs", supportsResponseStreaming: true,
+  runtime: "nodejs22.x", handler: "index.mjs", launcherType: "Nodejs", supportsResponseStreaming: true,
   maxDuration: 60, memory: 1024,
 }, null, 2));
 

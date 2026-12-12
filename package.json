@@ -7,7 +7,7 @@
   "license": "MIT",
   "author": "Aman Raj",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "vite --config web/vite.config.ts",
