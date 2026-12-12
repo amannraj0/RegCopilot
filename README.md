@@ -10,7 +10,7 @@
 [![Weekly refresh](https://github.com/amannraj0/RegCopilot/actions/workflows/ingest.yml/badge.svg)](https://github.com/amannraj0/RegCopilot/actions/workflows/ingest.yml)
 [![CodeQL](https://github.com/amannraj0/RegCopilot/actions/workflows/codeql.yml/badge.svg)](https://github.com/amannraj0/RegCopilot/actions/workflows/codeql.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
