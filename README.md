@@ -9,7 +9,7 @@
 [![CodeQL](https://github.com/amannraj0/RegCopilot/actions/workflows/codeql.yml/badge.svg)](https://github.com/amannraj0/RegCopilot/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Live demo → regcopilot.netlify.app](https://regcopilot.netlify.app)** · [How it works](https://regcopilot.netlify.app/how-it-works) · [Retrieval quality](https://regcopilot.netlify.app/quality)
+**[Live demo → regcopilot-srz3.netlify.app](https://regcopilot-srz3.netlify.app)** · [How it works](https://regcopilot-srz3.netlify.app/how-it-works) · [Retrieval quality](https://regcopilot-srz3.netlify.app/quality)
 
 <img src="docs/screenshots/demo.gif" alt="Asking a question: the answer appears with numbered citations, and hovering a citation highlights the exact sentence in the source circular" width="900">
 
