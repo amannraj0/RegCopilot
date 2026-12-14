@@ -1,14 +1,14 @@
 {
-  "finished_at": "2026-12-12T08:56:23Z",
-  "seconds": 236.6,
+  "finished_at": "2026-12-14T17:30:00Z",
+  "seconds": 167.2,
   "fetched_this_run": {
     "RBI:notification": 419,
     "rbi:md_listed": 45,
     "RBI:master_direction": 45
   },
   "http": {
-    "requests": 39,
-    "cache_hits": 391,
+    "requests": 10,
+    "cache_hits": 420,
     "errors": 2
   },
   "errors": [

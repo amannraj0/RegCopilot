@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "built_at": "2026-12-12T08:56:30Z",
+  "built_at": "2026-12-14T17:30:12Z",
   "documents": 480,
   "chunks": 9495,
   "dim": 256,
@@ -12,5 +12,5 @@
   },
   "newest": "2026-12-10",
   "oldest": "2025-11-28",
-  "seconds": 6.9
+  "seconds": 12.2
 }
