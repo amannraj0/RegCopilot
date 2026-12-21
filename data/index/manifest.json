@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "built_at": "2026-12-14T17:30:12Z",
-  "documents": 480,
-  "chunks": 9495,
+  "built_at": "2026-12-21T08:57:50Z",
+  "documents": 488,
+  "chunks": 9730,
   "dim": 256,
   "model": "minishlab/potion-base-8M",
-  "corpus_sha256": "cc2597947ce08a0b697d0f142298d4c6488f04d469de2535200023e02a8397ff",
+  "corpus_sha256": "4755593bcc00144b611c3230b0425ae69ebc8a49ffd908450287c0cc4617e897",
   "by_source": {
     "RBI:master_direction": 45,
-    "RBI:notification": 435
+    "RBI:notification": 443
   },
-  "newest": "2026-12-10",
+  "newest": "2026-12-15",
   "oldest": "2025-11-28",
-  "seconds": 12.2
+  "seconds": 7.1
 }
