@@ -18,32 +18,32 @@
     "build:vercel": "npm run build && node deploy/vercel/build.mjs"
   },
   "devDependencies": {
-    "@netlify/functions": "^7.0.0",
+    "@netlify/functions": "^7.1.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "esbuild": "^0.28.2",
-    "jsdom": "^31.2.0",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/source-serif-4": "^5.3.2",
-    "@radix-ui/react-dialog": "^1.3.4",
-    "@radix-ui/react-popover": "^1.3.4",
-    "@radix-ui/react-tooltip": "^1.4.4",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "@radix-ui/react-dialog": "^1.3.8",
+    "@radix-ui/react-popover": "^1.5.1",
+    "@radix-ui/react-tooltip": "^1.5.3",
     "cmdk": "^1.1.1",
-    "lucide-react": "^1.90.0",
-    "motion": "^15.0.2",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.4"
+    "react-router": "^8.5.5"
   }
 }
